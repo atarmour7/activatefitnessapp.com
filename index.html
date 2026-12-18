@@ -1344,7 +1344,7 @@
     font-size: 13px;
     color: var(--white-60);
   }
-  /* ─── HERO DEMO (Option D v4, ADDED 12/18/26) ───── */
+  /* ─── HERO DEMO (Option D v5, ADDED 12/18/26) ───── */
   .afd { margin: 72px auto 0; max-width: 1100px; animation: fadeInUp 0.8s 0.4s ease both; }
   .afd-hint { font-size: 15px; color: var(--white-60); margin-bottom: 28px; }
   .afd-stage { display: grid; grid-template-columns: 1fr 290px 1.25fr; gap: 44px; align-items: center; }
@@ -1410,17 +1410,31 @@
   .afd-ticks span { position: absolute; top: 14px; width: 2px; height: 8px; margin-left: -1px; background: rgba(255,255,255,0.25); border-radius: 2px; }
   .afd-note { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 22px; }
   @media (max-width: 960px) {
+    /* Phones and tablets: watch and phone side by side so both stay in view. */
     .afd { margin-top: 56px; }
-    .afd-stage { grid-template-columns: 1fr; gap: 24px; justify-items: center; }
-    .afd-watch-col { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 14px; order: 2; }
-    .afd-watch-col > .afd-label, .afd-watch-cap { display: none; }
-    .afd-watch { transform: scale(.62); margin: -45px -38px; }
-    .afd-phone-col { order: 1; }
-    .afd-phone { width: 250px; }
-    .afd-steps { order: 3; width: 100%; max-width: 460px; }
+    .afd-hint { margin-bottom: 20px; }
+    .afd-stage { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 20px 10px; }
+    .afd-watch-col { order: 1; flex-direction: column; gap: 8px; width: 116px; }
+    .afd-watch-col > .afd-label { display: block; font-size: 10px; letter-spacing: 1px; }
+    .afd-watch-cap { display: none; }
+    .afd-watch { transform: scale(.58); transform-origin: top center; margin: 0 -42px -99px; }
+    .afd-sync { height: auto; padding: 6px 10px; flex-wrap: wrap; justify-content: center; text-align: center; max-width: 116px; }
+    .afd-sync-txt { font-size: 11px; margin-left: 0; width: 100%; }
+    .afd-phone-col { order: 2; gap: 12px; }
+    .afd-phone { width: min(232px, calc(100vw - 48px - 126px)); border-radius: 34px; }
+    .afd-pills { height: 32px; }
+    .afd-clock-pill, .afd-device-pill { height: 32px; font-size: 12px; padding: 0 12px; white-space: nowrap; }
+    .afd-clock-pill b { font-size: 17px; }
+    .afd-steps { order: 3; grid-column: 1 / -1; width: 100%; max-width: 460px; justify-self: center; }
     .afd-st em { font-size: 14px; }
     .afd-controls { position: sticky; bottom: 12px; z-index: 5; background: rgba(10,10,10,0.92); border: 1px solid var(--white-08); border-radius: 100px; padding: 8px 18px 8px 8px; margin-top: 24px; backdrop-filter: blur(8px); }
     .afd-play { width: 46px; height: 46px; }
+  }
+  @media (min-width: 600px) and (max-width: 960px) {
+    .afd-stage { gap: 24px 32px; }
+    .afd-watch-col { width: 170px; }
+    .afd-watch { transform: scale(.8); margin: 0 -20px -47px; }
+    .afd-phone { width: 270px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .afd, .afd-sync, .afd-steps button, .afd-n, .afd-st b, .afd-st em, .afd-face, .afd-phone { transition: none; animation: none; }
@@ -1469,7 +1483,7 @@
 </div>
 <!-- ════════════════════════════════════════════════ HERO -->
 <section class="hero" id="home">
-  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D, v4).
+  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D, v5).
        The phone plays real screen recordings stitched into one video
        (images/hero-demo/activate-fitness-demo-day.mp4). The watch, the sync
        pulse and the chapter list follow the video's clock (see the script). -->
@@ -2256,7 +2270,7 @@
     });
   }, { threshold: 0.4 });
   sections.forEach(s => sectionObserver.observe(s));
-  // ── Hero demo (Option D v4, ADDED 12/18/26)
+  // ── Hero demo (Option D v5, ADDED 12/18/26)
   // Everything follows the video's clock (seconds into activate-fitness-demo-day.mp4).
   // If the video is ever re-cut, update CHAPTERS, STEPS, SYNCS, TAPS and the
   // tick marks under the slider to the new times.
@@ -2269,8 +2283,8 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const CHAPTERS = [0, 5.55, 16.9, 23.68, 28.6, 33.6, 38.4]; // starts of steps 1-7 (end card from 50.6)
     // Watch step count: walks just ahead of the phone, which updates on each sync.
-    const STEPS = [[0, 8], [5.55, 8], [6.6, 110], [7.95, 327], [9.3, 521], [10.6, 762], [11.95, 910], [13.3, 986], [16.3, 1050]];
-    const SYNCS = [6.87, 8.2, 9.53, 10.87, 12.2, 13.53, 17.0]; // moments the phone shows the new count
+    const STEPS = [[0, 8], [3.9, 8], [5.3, 327], [7.0, 521], [8.85, 762], [10.7, 910], [12.6, 986], [16.3, 1050]];
+    const SYNCS = [5.53, 7.4, 9.27, 11.13, 13.0, 17.0];      // moments the phone shows the new count
     const TAPS = [[1.2, 84.4, 58], [25.45, 21.3, 45.4], [28.45, 84.4, 58],    // [time, x%, y%]: open TikTok, tap ▶5m, open TikTok
                   [39.3, 50, 65], [40.75, 30, 38], [43.1, 50, 87]];            // parent: Pause on Avery, 30 minutes, Pause for 30 minutes
     const DEVICE = [[38.4, 44.5, "Parent's iPhone"], [44.5, 50.6, "Child's iPhone"]];

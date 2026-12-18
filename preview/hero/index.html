@@ -1345,7 +1345,7 @@
     font-size: 13px;
     color: var(--white-60);
   }
-  /* ─── HERO DEMO (Option D v2, ADDED 12/18/26) ───── */
+  /* ─── HERO DEMO (Option D v3, ADDED 12/18/26) ───── */
   .afd { margin: 72px auto 0; max-width: 1100px; animation: fadeInUp 0.8s 0.4s ease both; }
   .afd-hint { font-size: 15px; color: var(--white-60); margin-bottom: 28px; }
   .afd-stage { display: grid; grid-template-columns: 1fr 290px 1.25fr; gap: 44px; align-items: center; }
@@ -1369,23 +1369,30 @@
   .afd-sync-dot:nth-child(2) { animation-delay: .15s; } .afd-sync-dot:nth-child(3) { animation-delay: .3s; }
   .afd-sync-txt { font-size: 12px; font-weight: 600; color: var(--brand-gold); margin-left: 4px; }
   @keyframes afdDot { 0%,100% { opacity: .25; transform: translateX(0); } 50% { opacity: 1; transform: translateX(3px); } }
+  .afd-phone-col { display: flex; flex-direction: column; align-items: center; gap: 16px; justify-self: center; }
   .afd-phone { position: relative; width: 290px; aspect-ratio: 540 / 1168; border-radius: 46px; border: 2px solid rgba(230,92,20,0.4); overflow: hidden; background: #000; justify-self: center; box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 80px rgba(230,92,20,0.18); transition: border-color .4s, box-shadow .4s; }
   .afd.open .afd-phone { border-color: rgba(255,191,0,0.6); box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 90px rgba(255,191,0,0.3); }
   .afd-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .afd-clock-pill { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 100px; background: var(--dark-2); border: 1px solid rgba(255,191,0,0.4); font-size: 14px; color: var(--white-60); opacity: 0; transition: opacity .3s; }
+  .afd-clock-pill b { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--brand-gold); font-variant-numeric: tabular-nums; }
+  .afd-clock-pill.on { opacity: 1; }
+  .afd-clock-pill.zero { border-color: rgba(229,26,15,0.6); } .afd-clock-pill.zero b { color: #ff5a4e; }
+  .afd-clock-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ad16b; box-shadow: 0 0 10px #3ad16b; }
+  .afd-clock-pill.zero .afd-clock-dot { background: #ff5a4e; box-shadow: 0 0 10px #ff5a4e; }
   .afd-tap { position: absolute; left: 84.4%; top: 58%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255,255,255,0.55); border: 2px solid #fff; opacity: 0; pointer-events: none; }
   .afd-tap.on { animation: afdTap .7s ease-out; }
   @keyframes afdTap { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
-  .afd-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: left; }
-  .afd-steps button { width: 100%; display: flex; gap: 14px; align-items: flex-start; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 18px; padding: 12px 14px; color: inherit; font: inherit; cursor: pointer; transition: background .25s, border-color .25s; }
+  .afd-steps { list-style: none; display: flex; flex-direction: column; gap: 4px; text-align: left; }
+  .afd-steps button { width: 100%; display: flex; gap: 14px; align-items: flex-start; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 18px; padding: 10px 14px; color: inherit; font: inherit; cursor: pointer; transition: background .25s, border-color .25s; }
   .afd-steps button:hover { background: rgba(255,255,255,0.04); }
   .afd-n { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 16px; background: #1b1b1b; border: 1px solid rgba(255,255,255,0.14); color: var(--white-60); transition: all .25s; }
-  .afd-st b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 20px; text-transform: uppercase; line-height: 1.1; color: rgba(255,255,255,0.55); transition: color .25s; margin-top: 5px; }
-  .afd-st em { display: block; font-style: normal; font-size: 14.5px; line-height: 1.5; color: var(--white-60); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s ease, opacity .3s, margin .3s; }
+  .afd-st b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 19px; text-transform: uppercase; line-height: 1.1; color: rgba(255,255,255,0.55); transition: color .25s; margin-top: 5px; }
+  .afd-st em { display: block; font-style: normal; font-size: 14px; line-height: 1.5; color: var(--white-60); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s ease, opacity .3s, margin .3s; }
   .afd-steps li.done .afd-n { background: rgba(230,92,20,0.18); color: var(--brand-orange); border-color: rgba(230,92,20,0.4); }
   .afd-steps li.on button { background: var(--dark-2); border-color: rgba(255,255,255,0.1); }
   .afd-steps li.on .afd-n { background: var(--grad); color: #fff; border-color: transparent; }
   .afd-steps li.on .afd-st b { color: #fff; }
-  .afd-steps li.on .afd-st em { max-height: 90px; opacity: 1; margin-top: 6px; }
+  .afd-steps li.on .afd-st em { max-height: 110px; opacity: 1; margin-top: 6px; }
   .afd-steps button:focus-visible, .afd-play:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 3px; }
   .afd-controls { margin: 40px auto 0; max-width: 960px; display: flex; align-items: center; gap: 20px; }
   .afd-play { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer; background: var(--grad); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(230,92,20,0.4); }
@@ -1405,7 +1412,8 @@
     .afd-watch-col { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 14px; order: 2; }
     .afd-watch-col > .afd-label, .afd-watch-cap { display: none; }
     .afd-watch { transform: scale(.62); margin: -45px -38px; }
-    .afd-phone { width: 250px; order: 1; }
+    .afd-phone-col { order: 1; }
+    .afd-phone { width: 250px; }
     .afd-steps { order: 3; width: 100%; max-width: 460px; }
     .afd-st em { font-size: 14px; }
     .afd-controls { position: sticky; bottom: 12px; z-index: 5; background: rgba(10,10,10,0.92); border: 1px solid var(--white-08); border-radius: 100px; padding: 8px 18px 8px 8px; margin-top: 24px; backdrop-filter: blur(8px); }
@@ -1414,6 +1422,7 @@
   @media (prefers-reduced-motion: reduce) {
     .afd, .afd-sync, .afd-steps button, .afd-n, .afd-st b, .afd-st em, .afd-face, .afd-phone { transition: none; animation: none; }
     .afd-sync-dot, .afd-tap.on { animation: none; }
+    .afd-clock-pill { transition: none; }
   }
 </style>
 </head>
@@ -1457,7 +1466,7 @@
 </div>
 <!-- ════════════════════════════════════════════════ HERO -->
 <section class="hero" id="home">
-  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D, v2).
+  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D, v3).
        The phone plays real screen recordings stitched into one video
        (images/hero-demo/activate-fitness-demo-day.mp4). The watch, the sync
        pulse and the chapter list follow the video's clock (see the script). -->
@@ -1504,19 +1513,23 @@
         <div class="afd-watch-cap">Apple Watch, Fitbit, Garmin, Oura — or just your iPhone</div>
       </div>
 
-      <div class="afd-phone">
-        <video id="afdVideo" muted playsinline preload="metadata" poster="/images/hero-demo/demo-day-poster.jpg" aria-label="Screen recording: apps locked, steps syncing, goal celebration, playing with a live playclock, then the app locks when time runs out">
-          <source src="/images/hero-demo/activate-fitness-demo-day.mp4" type="video/mp4">
-        </video>
-        <span class="afd-tap" id="afdTap" aria-hidden="true"></span>
+      <div class="afd-phone-col">
+        <div class="afd-phone">
+          <video id="afdVideo" muted playsinline preload="metadata" poster="/images/hero-demo/demo-day-poster.jpg" aria-label="Screen recording: apps locked, steps syncing, goal celebration, starting the playclock from the widget, scrolling, then the app locks when time runs out">
+            <source src="/images/hero-demo/activate-fitness-demo-day.mp4" type="video/mp4">
+          </video>
+          <span class="afd-tap" id="afdTap" aria-hidden="true"></span>
+        </div>
+        <div class="afd-clock-pill" id="afdClockPill" aria-hidden="true"><span class="afd-clock-dot"></span>Playclock <b id="afdClockVal">4:56</b> left</div>
       </div>
 
       <ol class="afd-steps" id="afdSteps">
         <li><button type="button"><span class="afd-n">1</span><span class="afd-st"><b>Apps stay locked</b><em>Pick the apps to lock. Open one, and Activate Fitness shows its shield instead.</em></span></button></li>
         <li><button type="button"><span class="afd-n">2</span><span class="afd-st"><b>Steps sync from your wearable</b><em>Walk with any wearable or just your iPhone. Every step syncs to Activate Fitness through Apple Health.</em></span></button></li>
         <li><button type="button"><span class="afd-n">3</span><span class="afd-st"><b>Goal hit: +10 minutes</b><em>1,000 steps reached. The celebration plays and 10 minutes land in your bank.</em></span></button></li>
-        <li><button type="button"><span class="afd-n">4</span><span class="afd-st"><b>Play while the clock runs</b><em>Start your playclock and your apps open. The countdown runs live on your Home Screen widget.</em></span></button></li>
-        <li><button type="button"><span class="afd-n">5</span><span class="afd-st"><b>Time's up: locked automatically</b><em>When the playclock hits zero, Activate Fitness locks the app you're in, even mid-scroll.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">4</span><span class="afd-st"><b>Start your playclock</b><em>Tap play on the Home Screen widget or in the app. Your apps unlock and the countdown starts. Unused minutes stay banked.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">5</span><span class="afd-st"><b>Scroll while the clock runs</b><em>Use your apps as normal. The playclock keeps counting down in the background.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">6</span><span class="afd-st"><b>Time's up: locked automatically</b><em>When the playclock hits zero, Activate Fitness locks the app you're in, even mid-scroll. Then it's time to move again.</em></span></button></li>
       </ol>
     </div>
 
@@ -1526,8 +1539,8 @@
         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
       </button>
       <div class="afd-scrub">
-        <input type="range" id="afdRange" class="afd-range" min="0" max="42.7" step="0.05" value="0" aria-label="Scrub through the demo">
-        <div class="afd-ticks" aria-hidden="true"><span style="left:0%"></span><span style="left:13%"></span><span style="left:39.6%"></span><span style="left:56.7%"></span><span style="left:85.7%"></span></div>
+        <input type="range" id="afdRange" class="afd-range" min="0" max="44.4" step="0.05" value="0" aria-label="Scrub through the demo">
+        <div class="afd-ticks" aria-hidden="true"><span style="left:0%"></span><span style="left:12.5%"></span><span style="left:38.1%"></span><span style="left:53.4%"></span><span style="left:64.4%"></span><span style="left:75.9%"></span><span style="left:86.5%"></span></div>
       </div>
     </div>
     <p class="afd-note">Shown with a 1,000-step goal worth 10 minutes. Parents set their kids' goals; adults set their own in Active Mode.</p>
@@ -2253,7 +2266,7 @@
     });
   }, { threshold: 0.4 });
   sections.forEach(s => sectionObserver.observe(s));
-  // ── Hero demo (Option D v2, ADDED 12/18/26)
+  // ── Hero demo (Option D v3, ADDED 12/18/26)
   // Everything follows the video's clock (seconds into activate-fitness-demo-day.mp4).
   // If the video is ever re-cut, update CHAPTERS, STEPS, SYNCS, TAPS and the
   // tick marks under the slider to the new times.
@@ -2264,11 +2277,12 @@
     const video = $('afdVideo'), range = $('afdRange'), playBtn = $('afdPlay');
     const items = [...root.querySelectorAll('.afd-steps li')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const CHAPTERS = [0, 5.55, 16.9, 24.2, 36.6];          // starts of steps 1-5
+    const CHAPTERS = [0, 5.55, 16.9, 23.68, 28.6, 33.6];   // starts of steps 1-6 (end card from 38.4)
     // Watch step count: walks just ahead of the phone, which updates on each sync.
     const STEPS = [[0, 8], [5.55, 8], [6.6, 110], [7.95, 327], [9.3, 521], [10.6, 762], [11.95, 910], [13.3, 986], [16.3, 1050]];
     const SYNCS = [6.87, 8.2, 9.53, 10.87, 12.2, 13.53, 17.0]; // moments the phone shows the new count
-    const TAPS = [1.25, 32.3];                                // a finger opening TikTok
+    const TAPS = [[1.2, 84.4, 58], [25.45, 21.3, 45.4], [28.45, 84.4, 58]]; // [time, x%, y%]: open TikTok, tap ▶5m, open TikTok
+    const CLOCK = [[25.62, 296], [28.7, 293], [33.8, 0]];  // playclock: real time on the widget, then sped up through the scroll
     let lastCh = -1, lastT = 0, userPaused = false, scrubbing = false;
 
     function stepsAt(t) {
@@ -2282,7 +2296,7 @@
     }
     function render() {
       const t = video.currentTime || 0;
-      const dur = video.duration || 42.7;
+      const dur = video.duration || 44.4;
       let ch = 0; CHAPTERS.forEach((c, i) => { if (t >= c - 0.01) ch = i; });
       const steps = stepsAt(t);
       $('afdWatchSteps').textContent = steps.toLocaleString('en-US');
@@ -2290,9 +2304,20 @@
       $('afdSync').classList.toggle('on', SYNCS.some(s => t >= s - 0.45 && t < s + 0.35));
       root.classList.toggle('walking', ch === 1);
       root.classList.toggle('goal', steps >= 1000);
-      root.classList.toggle('open', ch === 3);
-      if (!video.paused && TAPS.some(p => lastT < p && t >= p && t - lastT < 1)) {
-        const tap = $('afdTap'); tap.classList.remove('on'); void tap.offsetWidth; tap.classList.add('on');
+      root.classList.toggle('open', ch === 3 || ch === 4);
+      const hit = !video.paused && TAPS.find(p => lastT < p[0] && t >= p[0] && t - lastT < 1);
+      if (hit) {
+        const tap = $('afdTap'); tap.style.left = hit[1] + '%'; tap.style.top = hit[2] + '%';
+        tap.classList.remove('on'); void tap.offsetWidth; tap.classList.add('on');
+      }
+      const pill = $('afdClockPill');
+      const live = t >= CLOCK[0][0] && t < CLOCK[2][0] + 1.4;
+      pill.classList.toggle('on', live);
+      if (live) {
+        const k = t < CLOCK[1][0] ? 0 : 1, [a0, v0] = CLOCK[k], [a1, v1] = CLOCK[k + 1];
+        const left = Math.max(0, Math.round(v0 + (v1 - v0) * Math.min(1, (t - a0) / (a1 - a0))));
+        $('afdClockVal').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+        pill.classList.toggle('zero', left === 0);
       }
       lastT = t;
       if (!scrubbing) range.value = t;
@@ -2300,7 +2325,7 @@
       if (ch !== lastCh) {
         lastCh = ch;
         items.forEach((li, i) => { li.classList.toggle('on', i === ch); li.classList.toggle('done', i < ch); });
-        range.setAttribute('aria-valuetext', 'Step ' + (ch + 1) + ' of 5: ' + items[ch].querySelector('b').textContent);
+        range.setAttribute('aria-valuetext', 'Step ' + (ch + 1) + ' of 6: ' + items[ch].querySelector('b').textContent);
       }
     }
     function loop() { render(); if (!video.paused) requestAnimationFrame(loop); }

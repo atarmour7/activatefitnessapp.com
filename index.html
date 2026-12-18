@@ -1344,83 +1344,75 @@
     font-size: 13px;
     color: var(--white-60);
   }
-  /* ─── HERO DEMO (Option D, ADDED 12/18/26) ───────── */
-  .afd { margin: 72px auto 0; max-width: 1080px; animation: fadeInUp 0.8s 0.4s ease both; position: relative; }
+  /* ─── HERO DEMO (Option D v2, ADDED 12/18/26) ───── */
+  .afd { margin: 72px auto 0; max-width: 1100px; animation: fadeInUp 0.8s 0.4s ease both; }
   .afd-hint { font-size: 15px; color: var(--white-60); margin-bottom: 28px; }
-  .afd-stage { display: grid; grid-template-columns: 1fr 270px 1fr; gap: 48px; align-items: center; }
-  .afd-label { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-orange); }
-  .afd-watch-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .afd-watch-col > .afd-label { color: var(--white-60); }
+  .afd-stage { display: grid; grid-template-columns: 1fr 290px 1.25fr; gap: 44px; align-items: center; }
+  .afd-label { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--white-60); }
+  .afd-watch-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .afd-watch { position: relative; width: 200px; height: 236px; }
   .afd-band { position: absolute; left: 58px; width: 84px; height: 34px; background: #1d1d1d; }
   .afd-band.top { top: 0; border-radius: 12px 12px 4px 4px; }
   .afd-band.bottom { bottom: 0; border-radius: 4px 4px 12px 12px; }
   .afd-face { position: absolute; left: 16px; top: 24px; width: 158px; height: 178px; border-radius: 42px; background: #050505; border: 5px solid #2c2c2c; box-shadow: 0 30px 60px rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: box-shadow .4s; }
-  .afd.s1 .afd-face { box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 50px rgba(230,92,20,0.5); }
+  .afd.walking .afd-face { box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 50px rgba(230,92,20,0.5); }
+  .afd.goal .afd-face { box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 60px rgba(255,191,0,0.6); }
   .afd-ring { width: 98px; height: 98px; }
-  .afd-watch-steps { font-family: var(--font-display); font-weight: 900; font-size: 28px; line-height: 1; }
+  .afd.goal #afdRing { stroke: var(--brand-gold); }
+  .afd-watch-steps { font-family: var(--font-display); font-weight: 900; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
   .afd-watch-unit { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--white-60); }
-  .afd-watch-cap { font-size: 14px; color: var(--white-60); line-height: 1.45; max-width: 240px; }
-  .afd-phone { position: relative; width: 270px; aspect-ratio: 540 / 1173; border-radius: 44px; border: 2px solid rgba(230,92,20,0.35); overflow: hidden; background: #000; container-type: inline-size; box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 80px rgba(230,92,20,0.15); transition: border-color .4s, box-shadow .4s; justify-self: center; }
-  .afd.open .afd-phone { border-color: rgba(255,191,0,0.6); box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 90px rgba(255,191,0,0.28); }
-  .afd-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .35s ease; }
-  .afd-shot.on { opacity: 1; }
-  .afd-live { position: absolute; opacity: 0; transition: opacity .35s ease; font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif; font-weight: 800; line-height: 1; white-space: nowrap; }
-  .afd-clock { left: 0; right: 0; top: 25%; transform: translateY(-52%); text-align: center; font-size: 20cqw; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 3cqw rgba(230,92,20,0.55)); }
-  .afd-psteps { color: #fff; font-size: 15.5cqw; letter-spacing: -0.2cqw; transform: translateY(-50%); }
-  .afd-psteps.earn { left: 28%; top: 94.9%; }
-  .afd-psteps.play { left: 27%; top: 78.5%; }
-  .afd.s1 .afd-clock, .afd.s2 .afd-clock, .afd.s3 .afd-clock,
-  .afd.s1 .afd-psteps, .afd.s2 .afd-psteps, .afd.s3 .afd-psteps { opacity: 1; }
-  .afd-panel { display: flex; flex-direction: column; gap: 16px; text-align: left; }
-  .afd-bank { background: var(--dark-2); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 22px 24px; }
-  .afd-bank-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .afd-steps-mini { font-size: 13px; color: var(--white-60); }
-  .afd-bank-clock { font-family: var(--font-display); font-weight: 900; font-size: 80px; line-height: 1; margin-top: 6px; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-variant-numeric: tabular-nums; }
-  .afd-bar { height: 8px; border-radius: 8px; background: #262626; margin-top: 14px; overflow: hidden; }
-  .afd-bar > div { height: 100%; width: 0; background: var(--grad); border-radius: 8px; }
-  .afd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .afd-tile { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #171717; border: 1px solid var(--white-08); transition: background .3s, border-color .3s; }
-  .afd-tile svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: #ff6b5f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
-  .afd-tile .shackle { transition: transform .3s; transform-origin: 16px 11px; }
-  .afd-tile b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 18px; text-transform: uppercase; line-height: 1; }
-  .afd-tile span { display: block; font-size: 12px; color: var(--white-60); margin-top: 3px; }
-  .afd.open .afd-tile { background: rgba(230,92,20,0.14); border-color: rgba(255,191,0,0.4); }
-  .afd.open .afd-tile svg { stroke: var(--brand-gold); }
-  .afd.open .afd-tile .shackle { transform: translateY(-3px) rotate(-28deg); }
-  .afd.open .afd-tile span { color: var(--brand-gold); }
-  .afd-copy { border-left: 3px solid var(--brand-orange); padding: 4px 0 4px 16px; min-height: 88px; }
-  .afd-copy-title { font-family: var(--font-display); font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1.05; }
-  .afd-copy-desc { font-size: 15px; color: var(--white-60); line-height: 1.5; margin-top: 6px; }
-  .afd-controls { margin: 40px auto 0; max-width: 960px; display: flex; flex-direction: column; gap: 18px; }
-  .afd-track { display: flex; align-items: center; gap: 22px; }
-  .afd-play { flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; background: var(--grad); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(230,92,20,0.4); }
+  .afd-watch-cap { font-size: 14px; color: var(--white-60); line-height: 1.45; max-width: 230px; }
+  .afd-sync { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px; border-radius: 100px; border: 1px solid rgba(255,191,0,0.35); background: rgba(230,92,20,0.12); opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
+  .afd-sync.on { opacity: 1; transform: none; }
+  .afd-sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-gold); animation: afdDot 0.9s infinite; }
+  .afd-sync-dot:nth-child(2) { animation-delay: .15s; } .afd-sync-dot:nth-child(3) { animation-delay: .3s; }
+  .afd-sync-txt { font-size: 12px; font-weight: 600; color: var(--brand-gold); margin-left: 4px; }
+  @keyframes afdDot { 0%,100% { opacity: .25; transform: translateX(0); } 50% { opacity: 1; transform: translateX(3px); } }
+  .afd-phone { position: relative; width: 290px; aspect-ratio: 540 / 1168; border-radius: 46px; border: 2px solid rgba(230,92,20,0.4); overflow: hidden; background: #000; justify-self: center; box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 80px rgba(230,92,20,0.18); transition: border-color .4s, box-shadow .4s; }
+  .afd.open .afd-phone { border-color: rgba(255,191,0,0.6); box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 90px rgba(255,191,0,0.3); }
+  .afd-phone video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .afd-tap { position: absolute; left: 84.4%; top: 58%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255,255,255,0.55); border: 2px solid #fff; opacity: 0; pointer-events: none; }
+  .afd-tap.on { animation: afdTap .7s ease-out; }
+  @keyframes afdTap { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
+  .afd-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .afd-steps button { width: 100%; display: flex; gap: 14px; align-items: flex-start; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 18px; padding: 12px 14px; color: inherit; font: inherit; cursor: pointer; transition: background .25s, border-color .25s; }
+  .afd-steps button:hover { background: rgba(255,255,255,0.04); }
+  .afd-n { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 16px; background: #1b1b1b; border: 1px solid rgba(255,255,255,0.14); color: var(--white-60); transition: all .25s; }
+  .afd-st b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 20px; text-transform: uppercase; line-height: 1.1; color: rgba(255,255,255,0.55); transition: color .25s; margin-top: 5px; }
+  .afd-st em { display: block; font-style: normal; font-size: 14.5px; line-height: 1.5; color: var(--white-60); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s ease, opacity .3s, margin .3s; }
+  .afd-steps li.done .afd-n { background: rgba(230,92,20,0.18); color: var(--brand-orange); border-color: rgba(230,92,20,0.4); }
+  .afd-steps li.on button { background: var(--dark-2); border-color: rgba(255,255,255,0.1); }
+  .afd-steps li.on .afd-n { background: var(--grad); color: #fff; border-color: transparent; }
+  .afd-steps li.on .afd-st b { color: #fff; }
+  .afd-steps li.on .afd-st em { max-height: 90px; opacity: 1; margin-top: 6px; }
+  .afd-steps button:focus-visible, .afd-play:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 3px; }
+  .afd-controls { margin: 40px auto 0; max-width: 960px; display: flex; align-items: center; gap: 20px; }
+  .afd-play { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer; background: var(--grad); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(230,92,20,0.4); }
   .afd-play svg { width: 22px; height: 22px; fill: #fff; }
-  .afd-play .i-pause, .afd.playing .afd-play .i-play { display: none; }
-  .afd.playing .afd-play .i-pause { display: block; }
-  .afd-play:focus-visible, .afd-chip:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 4px; }
-  .afd-range { -webkit-appearance: none; appearance: none; flex: 1; height: 10px; border-radius: 10px; outline: none; margin: 0; cursor: pointer;
-    background: linear-gradient(90deg,#4a1410 0 20%,#E65C14 20%,#FFBF00 50%,#E65C14 50%,#7a2a0c 85%,#4a1410 85%); }
-  .afd-range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 5px solid var(--brand-orange); box-shadow: 0 0 24px rgba(255,191,0,0.7); cursor: grab; }
-  .afd-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid var(--brand-orange); cursor: grab; }
-  .afd-range:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 8px; }
-  .afd-chips { display: flex; justify-content: space-between; gap: 8px; padding-left: 82px; }
-  .afd-chip { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; border-radius: 100px; padding: 10px 16px; min-height: 44px; cursor: pointer; background: #161616; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.12); transition: all .2s; }
-  .afd-chip.on { background: var(--grad); color: #fff; border-color: transparent; }
-  .afd-note { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 18px; }
-  @media (max-width: 900px) {
+  .afd-play .i-play { display: none; }
+  .afd.paused .afd-play .i-play { display: block; } .afd.paused .afd-play .i-pause { display: none; }
+  .afd-scrub { position: relative; flex: 1; }
+  .afd-range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 8px; outline: none; margin: 0; cursor: pointer; background: linear-gradient(90deg, #E51A0F, #E65C14 var(--p, 0%), #2a2a2a var(--p, 0%)); }
+  .afd-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 5px solid var(--brand-orange); box-shadow: 0 0 20px rgba(255,191,0,0.6); cursor: grab; }
+  .afd-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 5px solid var(--brand-orange); cursor: grab; }
+  .afd-range:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 6px; }
+  .afd-ticks span { position: absolute; top: 14px; width: 2px; height: 8px; margin-left: -1px; background: rgba(255,255,255,0.25); border-radius: 2px; }
+  .afd-note { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 22px; }
+  @media (max-width: 960px) {
     .afd { margin-top: 56px; }
-    .afd-stage { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
-    .afd-watch-col { display: none; }
-    .afd-phone { width: 240px; }
-    .afd-panel { width: 100%; max-width: 420px; }
-    .afd-bank-clock { font-size: 64px; }
-    .afd-controls { position: sticky; bottom: 12px; background: rgba(10,10,10,0.92); border: 1px solid var(--white-08); border-radius: 24px; padding: 14px; margin-top: 28px; backdrop-filter: blur(8px); }
-    .afd-chips { padding-left: 0; flex-wrap: wrap; justify-content: center; }
-    .afd-chip { font-size: 13px; padding: 8px 12px; }
+    .afd-stage { grid-template-columns: 1fr; gap: 24px; justify-items: center; }
+    .afd-watch-col { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 14px; order: 2; }
+    .afd-watch-col > .afd-label, .afd-watch-cap { display: none; }
+    .afd-watch { transform: scale(.62); margin: -45px -38px; }
+    .afd-phone { width: 250px; order: 1; }
+    .afd-steps { order: 3; width: 100%; max-width: 460px; }
+    .afd-st em { font-size: 14px; }
+    .afd-controls { position: sticky; bottom: 12px; z-index: 5; background: rgba(10,10,10,0.92); border: 1px solid var(--white-08); border-radius: 100px; padding: 8px 18px 8px 8px; margin-top: 24px; backdrop-filter: blur(8px); }
+    .afd-play { width: 46px; height: 46px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .afd, .afd-shot, .afd-live, .afd-tile, .afd-tile svg, .afd-tile .shackle, .afd-face, .afd-phone, .afd-chip { transition: none; animation: none; }
+    .afd, .afd-sync, .afd-steps button, .afd-n, .afd-st b, .afd-st em, .afd-face, .afd-phone { transition: none; animation: none; }
+    .afd-sync-dot, .afd-tap.on { animation: none; }
   }
 </style>
 </head>
@@ -1464,10 +1456,10 @@
 </div>
 <!-- ════════════════════════════════════════════════ HERO -->
 <section class="hero" id="home">
-  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D). One loop:
-       apps locked -> steps earn minutes -> tap play -> countdown -> relock.
-       Screens are real app screenshots (images/hero-demo/); the phone's clock
-       and step count are drawn live on top of them. -->
+  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D, v2).
+       The phone plays real screen recordings stitched into one video
+       (images/hero-demo/activate-fitness-demo-day.mp4). The watch, the sync
+       pulse and the chapter list follow the video's clock (see the script). -->
   <div class="hero-glow"></div>
   <div class="hero-badge">
     🏃 Free on the App Store · No Ads · No Subscription
@@ -1488,70 +1480,56 @@
     </a>
   </div>
 
-  <div class="afd" id="afd" aria-label="Interactive demo: how Activate Fitness works">
-    <p class="afd-hint">Drag the slider or press play to watch a day with Activate Fitness</p>
+  <div class="afd" id="afd" aria-label="Interactive demo: a day with Activate Fitness, recorded on a real iPhone">
+    <p class="afd-hint">A real day with Activate Fitness, recorded on iPhone. Tap any step to jump to it.</p>
     <div class="afd-stage">
-      <div class="afd-watch-col" aria-hidden="true">
+      <div class="afd-watch-col">
         <div class="afd-label">Your wearable</div>
-        <div class="afd-watch">
+        <div class="afd-watch" aria-hidden="true">
           <div class="afd-band top"></div><div class="afd-band bottom"></div>
           <div class="afd-face">
             <svg viewBox="0 0 140 140" class="afd-ring">
               <circle cx="70" cy="70" r="58" fill="none" stroke="#3a0f0a" stroke-width="16"/>
               <circle id="afdRing" cx="70" cy="70" r="58" fill="none" stroke="#E65C14" stroke-width="16" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 70 70)"/>
             </svg>
-            <div class="afd-watch-steps" id="afdWatchSteps">0</div>
-            <div class="afd-watch-unit">steps</div>
+            <div class="afd-watch-steps" id="afdWatchSteps">8</div>
+            <div class="afd-watch-unit">of 1,000 steps</div>
           </div>
+        </div>
+        <div class="afd-sync" id="afdSync" aria-hidden="true">
+          <span class="afd-sync-dot"></span><span class="afd-sync-dot"></span><span class="afd-sync-dot"></span>
+          <span class="afd-sync-txt">Synced via Apple Health</span>
         </div>
         <div class="afd-watch-cap">Apple Watch, Fitbit, Garmin, Oura — or just your iPhone</div>
       </div>
 
-      <div class="afd-phone" id="afdPhone">
-        <img class="afd-shot on" data-s="0" src="/images/hero-demo/locked.jpg" alt="Home screen with social apps locked by Activate Fitness" width="540" height="1169">
-        <img class="afd-shot" data-s="1" src="/images/hero-demo/earn.jpg" alt="Activate Fitness dashboard showing screen time earned" width="540" height="1173" loading="lazy">
-        <img class="afd-shot" data-s="2" src="/images/hero-demo/play.jpg" alt="Screen time running with a live countdown" width="540" height="1173" loading="lazy">
-        <img class="afd-shot" data-s="4" src="/images/hero-demo/relock.jpg" alt="Time to Get Moving screen shown when screen time runs out" width="540" height="1169" loading="lazy">
-        <div class="afd-live afd-clock" id="afdPhoneClock" aria-hidden="true">0:00</div>
-        <div class="afd-live afd-psteps earn" id="afdPhoneSteps" aria-hidden="true">0</div>
+      <div class="afd-phone">
+        <video id="afdVideo" muted playsinline preload="metadata" poster="/images/hero-demo/demo-day-poster.jpg" aria-label="Screen recording: apps locked, steps syncing, goal celebration, playing with a live playclock, then the app locks when time runs out">
+          <source src="/images/hero-demo/activate-fitness-demo-day.mp4" type="video/mp4">
+        </video>
+        <span class="afd-tap" id="afdTap" aria-hidden="true"></span>
       </div>
 
-      <div class="afd-panel">
-        <div class="afd-bank">
-          <div class="afd-bank-top"><span class="afd-label" id="afdClockLabel">In your bank</span><span class="afd-steps-mini" id="afdStepsMini">0 steps</span></div>
-          <div class="afd-bank-clock" id="afdClock">0:00</div>
-          <div class="afd-bar"><div id="afdBar"></div></div>
-        </div>
-        <div class="afd-tiles" id="afdTiles">
-          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Social</b><span>Locked</span></div></div>
-          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Video</b><span>Locked</span></div></div>
-          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Games</b><span>Locked</span></div></div>
-          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Shows</b><span>Locked</span></div></div>
-        </div>
-        <div class="afd-copy" aria-live="polite">
-          <div class="afd-copy-title" id="afdTitle">Apps start locked</div>
-          <div class="afd-copy-desc" id="afdDesc">The apps you choose — social, video, games — stay locked. Calls, texts and maps always work.</div>
-        </div>
-      </div>
+      <ol class="afd-steps" id="afdSteps">
+        <li><button type="button"><span class="afd-n">1</span><span class="afd-st"><b>Apps stay locked</b><em>Pick the apps to lock. Open one, and Activate Fitness shows its shield instead.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">2</span><span class="afd-st"><b>Steps sync from your wearable</b><em>Walk with any wearable or just your iPhone. Every step syncs to Activate Fitness through Apple Health.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">3</span><span class="afd-st"><b>Goal hit: +10 minutes</b><em>1,000 steps reached. The celebration plays and 10 minutes land in your bank.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">4</span><span class="afd-st"><b>Play while the clock runs</b><em>Start your playclock and your apps open. The countdown runs live on your Home Screen widget.</em></span></button></li>
+        <li><button type="button"><span class="afd-n">5</span><span class="afd-st"><b>Time's up: locked automatically</b><em>When the playclock hits zero, Activate Fitness locks the app you're in, even mid-scroll.</em></span></button></li>
+      </ol>
     </div>
 
     <div class="afd-controls">
-      <div class="afd-track">
-        <button type="button" class="afd-play" id="afdPlay" aria-label="Play the demo">
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-        </button>
-        <input type="range" id="afdRange" class="afd-range" min="0" max="100" step="0.1" value="0" aria-label="Scrub through a day with Activate Fitness">
-      </div>
-      <div class="afd-chips" id="afdChips">
-        <button type="button" class="afd-chip on" data-t="8">1 · Locked</button>
-        <button type="button" class="afd-chip" data-t="35">2 · Earn</button>
-        <button type="button" class="afd-chip" data-t="50">3 · Play</button>
-        <button type="button" class="afd-chip" data-t="70">4 · Use</button>
-        <button type="button" class="afd-chip" data-t="93">5 · Relock</button>
+      <button type="button" class="afd-play" id="afdPlay" aria-label="Play the demo">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+      <div class="afd-scrub">
+        <input type="range" id="afdRange" class="afd-range" min="0" max="42.7" step="0.05" value="0" aria-label="Scrub through the demo">
+        <div class="afd-ticks" aria-hidden="true"><span style="left:0%"></span><span style="left:13%"></span><span style="left:39.6%"></span><span style="left:56.7%"></span><span style="left:85.7%"></span></div>
       </div>
     </div>
-    <p class="afd-note">Example: every 1,000 steps earns 10 minutes. Parents, or you in Active Mode, set the goal.</p>
+    <p class="afd-note">Shown with a 1,000-step goal worth 10 minutes. Parents set their kids' goals; adults set their own in Active Mode.</p>
   </div>
 
   <div style="margin-top:60px; display:flex; gap:24px; flex-wrap:wrap; justify-content:center;">
@@ -2274,110 +2252,90 @@
     });
   }, { threshold: 0.4 });
   sections.forEach(s => sectionObserver.observe(s));
-  // ── Hero demo (Option D, ADDED 12/18/26)
-  // t runs 0-100 through five stages: locked, earn, play, use, relock.
-  // Example rate only: 1,000 steps = 10 minutes; 3,000 steps = a 30:00 bank.
+  // ── Hero demo (Option D v2, ADDED 12/18/26)
+  // Everything follows the video's clock (seconds into activate-fitness-demo-day.mp4).
+  // If the video is ever re-cut, update CHAPTERS, STEPS, SYNCS, TAPS and the
+  // tick marks under the slider to the new times.
   (function () {
     const root = document.getElementById('afd');
     if (!root) return;
     const $ = id => document.getElementById(id);
-    const range = $('afdRange'), playBtn = $('afdPlay');
-    const shots = root.querySelectorAll('.afd-shot');
-    const chips = root.querySelectorAll('.afd-chip');
-    const tileLabels = root.querySelectorAll('.afd-tile span');
-    const pSteps = $('afdPhoneSteps');
+    const video = $('afdVideo'), range = $('afdRange'), playBtn = $('afdPlay');
+    const items = [...root.querySelectorAll('.afd-steps li')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const COPY = [
-      ['Apps start locked', 'The apps you choose — social, video, games — stay locked. Calls, texts and maps always work.'],
-      ['Move to earn', 'Walk with your iPhone or any wearable. Every 1,000 steps adds 10 minutes to your bank.'],
-      ['Tap play', 'Your apps unlock the moment you start your earned time.'],
-      ['Time counts down', 'A live countdown runs on your phone and widget. Pause anytime and save the rest.'],
-      ['Time\u2019s up — locked again', 'When the clock hits zero, the apps lock until you move again.']
-    ];
-    const MARKS = [8, 35, 50, 70, 93];
-    const TOTAL = 30 * 60;
-    const clamp = x => Math.max(0, Math.min(1, x));
-    const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-    let t = 0, lastStage = -1, playing = false, userTook = false, raf = 0, last = 0, hold = 0, visible = true;
+    const CHAPTERS = [0, 5.55, 16.9, 24.2, 36.6];          // starts of steps 1-5
+    // Watch step count: walks just ahead of the phone, which updates on each sync.
+    const STEPS = [[0, 8], [5.55, 8], [6.6, 110], [7.95, 327], [9.3, 521], [10.6, 762], [11.95, 910], [13.3, 986], [16.3, 1050]];
+    const SYNCS = [6.87, 8.2, 9.53, 10.87, 12.2, 13.53, 17.0]; // moments the phone shows the new count
+    const TAPS = [1.25, 32.3];                                // a finger opening TikTok
+    let lastCh = -1, lastT = 0, userPaused = false, scrubbing = false;
 
+    function stepsAt(t) {
+      for (let i = 1; i < STEPS.length; i++) {
+        if (t < STEPS[i][0]) {
+          const [t0, s0] = STEPS[i - 1], [t1, s1] = STEPS[i];
+          return Math.round(s0 + (s1 - s0) * (t - t0) / (t1 - t0));
+        }
+      }
+      return STEPS[STEPS.length - 1][1];
+    }
     function render() {
-      const earn = clamp((t - 20) / 25);
-      const steps = Math.round(earn * 3000 / 50) * 50;
-      const earned = Math.floor(steps / 1000) * 10;
-      const stage = t >= 85 ? 4 : t >= 55 ? 3 : t >= 45 ? 2 : t >= 20 ? 1 : 0;
-      let secs = earned * 60;
-      if (stage >= 3) secs = Math.round(TOTAL * (1 - clamp((t - 55) / 30)));
-      if (stage === 4) secs = 0;
-      const clock = fmt(secs), stepTxt = steps.toLocaleString('en-US');
-      $('afdClock').textContent = clock;
-      $('afdPhoneClock').textContent = clock;
-      $('afdBar').style.width = (secs / TOTAL * 100) + '%';
-      $('afdWatchSteps').textContent = stepTxt;
-      pSteps.textContent = stepTxt;
-      $('afdStepsMini').textContent = stepTxt + ' steps';
-      $('afdRing').setAttribute('stroke-dashoffset', (364.4 * (1 - steps / 3000)).toFixed(1));
-      range.value = t;
-      if (stage !== lastStage) {
-        lastStage = stage;
-        const open = stage === 2 || stage === 3;
-        root.className = 'afd s' + stage + (open ? ' open' : '') + (playing ? ' playing' : '');
-        const showImg = stage === 0 ? 0 : stage === 1 ? 1 : stage === 4 ? 4 : 2;
-        shots.forEach(s => s.classList.toggle('on', +s.dataset.s === showImg));
-        pSteps.classList.toggle('earn', stage === 1);
-        pSteps.classList.toggle('play', stage !== 1);
-        $('afdClockLabel').textContent = stage >= 3 ? 'Time left' : 'In your bank';
-        $('afdTitle').textContent = COPY[stage][0];
-        $('afdDesc').textContent = COPY[stage][1];
-        tileLabels.forEach(l => { l.textContent = open ? 'Unlocked' : 'Locked'; });
-        chips.forEach((c, i) => c.classList.toggle('on', i === stage));
-        range.setAttribute('aria-valuetext', (stage + 1) + ' of 5: ' + COPY[stage][0]);
+      const t = video.currentTime || 0;
+      const dur = video.duration || 42.7;
+      let ch = 0; CHAPTERS.forEach((c, i) => { if (t >= c - 0.01) ch = i; });
+      const steps = stepsAt(t);
+      $('afdWatchSteps').textContent = steps.toLocaleString('en-US');
+      $('afdRing').setAttribute('stroke-dashoffset', (364.4 * (1 - Math.min(1, steps / 1000))).toFixed(1));
+      $('afdSync').classList.toggle('on', SYNCS.some(s => t >= s - 0.45 && t < s + 0.35));
+      root.classList.toggle('walking', ch === 1);
+      root.classList.toggle('goal', steps >= 1000);
+      root.classList.toggle('open', ch === 3);
+      if (!video.paused && TAPS.some(p => lastT < p && t >= p && t - lastT < 1)) {
+        const tap = $('afdTap'); tap.classList.remove('on'); void tap.offsetWidth; tap.classList.add('on');
+      }
+      lastT = t;
+      if (!scrubbing) range.value = t;
+      range.style.setProperty('--p', (t / dur * 100) + '%');
+      if (ch !== lastCh) {
+        lastCh = ch;
+        items.forEach((li, i) => { li.classList.toggle('on', i === ch); li.classList.toggle('done', i < ch); });
+        range.setAttribute('aria-valuetext', 'Step ' + (ch + 1) + ' of 5: ' + items[ch].querySelector('b').textContent);
       }
     }
-    function setPlaying(p) {
-      playing = p;
-      root.classList.toggle('playing', p);
-      playBtn.setAttribute('aria-label', p ? 'Pause the demo' : 'Play the demo');
-      cancelAnimationFrame(raf); clearTimeout(hold);
-      if (p) { last = 0; raf = requestAnimationFrame(tick); }
+    function loop() { render(); if (!video.paused) requestAnimationFrame(loop); }
+    function setPaused(p) {
+      root.classList.toggle('paused', p);
+      playBtn.setAttribute('aria-label', p ? 'Play the demo' : 'Pause the demo');
     }
-    function tick(now) {
-      if (!playing) return;
-      if (!visible) { last = 0; raf = requestAnimationFrame(tick); return; }
-      if (reduce.matches) {
-        // Reduced motion: hop stage to stage instead of animating.
-        const next = MARKS.find(m => m > t + 0.1);
-        if (next === undefined) { if (userTook) { setPlaying(false); return; } t = MARKS[0]; }
-        else t = next;
-        render();
-        hold = setTimeout(() => { raf = requestAnimationFrame(tick); }, 1800);
-        return;
-      }
-      if (last) t += (now - last) / 140; // about 14 seconds for a full day
-      last = now;
-      if (t >= 100) {
-        t = 100; render();
-        if (userTook) { setPlaying(false); return; }
-        hold = setTimeout(() => { t = 0; last = 0; render(); raf = requestAnimationFrame(tick); }, 2200);
-        return;
-      }
-      render();
-      raf = requestAnimationFrame(tick);
-    }
-    function take() { userTook = true; setPlaying(false); }
-    range.addEventListener('input', () => { take(); t = +range.value; render(); });
-    chips.forEach(c => c.addEventListener('click', () => { take(); t = +c.dataset.t; render(); }));
+    function play() { const pr = video.play(); if (pr && pr.catch) pr.catch(() => setPaused(true)); }
+    video.addEventListener('play', () => { setPaused(false); requestAnimationFrame(loop); });
+    video.addEventListener('pause', () => { setPaused(true); render(); });
+    video.addEventListener('seeked', render);
+    video.addEventListener('loadedmetadata', () => { range.max = video.duration.toFixed(2); render(); });
+    // Loop the day, starting again with a fresh step count.
+    video.addEventListener('ended', () => { if (!userPaused) { video.currentTime = 0; play(); } });
     playBtn.addEventListener('click', () => {
-      if (playing) { take(); return; }
-      userTook = true;
-      if (t >= 99.9) t = 0;
-      setPlaying(true);
+      if (video.paused) { userPaused = false; if (video.ended) video.currentTime = 0; play(); }
+      else { userPaused = true; video.pause(); }
     });
-    // Pause the loop when the hero is off screen or the tab is hidden.
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(root);
-    document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+    range.addEventListener('pointerdown', () => { scrubbing = true; });
+    window.addEventListener('pointerup', () => { scrubbing = false; });
+    range.addEventListener('input', () => { video.currentTime = +range.value; render(); });
+    items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => {
+      video.currentTime = CHAPTERS[i] + 0.01;
+      if (!reduce.matches) { userPaused = false; play(); } else render();
+    }));
+    // Play only while the demo is on screen and the tab is open.
+    new IntersectionObserver(es => {
+      const vis = es[0].isIntersecting;
+      if (!vis && !video.paused) video.pause();
+      else if (vis && video.paused && !userPaused && !document.hidden) play();
+    }, { threshold: 0.25 }).observe(root);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && !video.paused) video.pause(); });
+    // Reduce Motion: no autoplay; visitors use the step list or press play.
+    if (reduce.matches) userPaused = true;
+    setPaused(true);
     render();
-    // Plays on its own (looping) until the visitor touches it — not under Reduce Motion.
-    if (!reduce.matches) setTimeout(() => { if (!userTook) setPlaying(true); }, 1400);
   })();
 </script>
 </body>

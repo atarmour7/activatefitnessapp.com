@@ -252,6 +252,9 @@
     box-shadow: 0 40px 80px rgba(0,0,0,0.6);
     position: relative;
   }
+  /* ADDED 12/18/26: real screenshots inside the hero phone frames */
+  .hero-phones .phone-mockup { align-self:flex-start; }
+  .phone-shot { display:block; width:100%; height:auto; aspect-ratio:540/1174; object-fit:cover; object-position:top; }
   .phone-mockup.center {
     width: 230px;
     margin-top: -30px;
@@ -1407,71 +1410,17 @@
     </a>
   </div>
   <!-- Phone mockups -->
+  <!-- UPDATED 12/18/26: real app screens instead of the hand-drawn placeholders.
+       Cropped from the App Store screenshots (iPhone 6.9"). -->
   <div class="hero-phones">
-    <!-- Parent phone -->
     <div class="phone-mockup">
-      <div class="phone-screen">
-        <div style="width:100%; text-align:left;">
-          <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:13px; color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Parent Dashboard</div>
-        </div>
-        <div class="p-child-card">
-          <div class="p-child-name">Emma · Age 10</div>
-          <div class="p-child-stat-line">
-            <span class="p-child-stat-left">Steps today</span>
-            <span class="p-child-stat-right">7,340 / 10,000</span>
-          </div>
-          <div class="p-progress-bar"><div class="p-progress-fill"></div></div>
-          <div class="p-child-stat-line" style="margin-top:8px;">
-            <span class="p-child-stat-left">Screen time balance</span>
-            <span class="p-child-stat-right">45 min</span>
-          </div>
-        </div>
-        <div class="p-action-btn">Activity Goal: 10K steps → 30 min</div>
-        <div class="p-action-btn">Manage Schedules</div>
-        <div class="p-action-btn">App Restrictions</div>
-        <div class="p-action-btn" style="color:rgba(100,200,100,0.8); border-color:rgba(100,200,100,0.2);">+ Add Bonus Time</div>
-      </div>
+      <img class="phone-shot" src="/images/hero-parent-dashboard.jpg" width="540" height="1174" alt="Activate Fitness parent dashboard showing each child's screen time balance and step goal">
     </div>
-    <!-- Child phone (center) -->
     <div class="phone-mockup center">
-      <div class="phone-screen center-screen">
-        <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:1px; text-transform:uppercase;">Emma's Dashboard</div>
-        <div class="p-steps-ring">
-          <span class="p-ring-num">7,340</span>
-          <span class="p-ring-label">steps today</span>
-        </div>
-        <div style="font-size:9px; color:rgba(255,255,255,0.4); text-align:center;">2,660 more steps to earn 30 more minutes!</div>
-        <div class="p-balance-card">
-          <div class="p-balance-num">45</div>
-          <div class="p-balance-label">minutes earned today</div>
-        </div>
-        <div class="p-play-btn">▶</div>
-        <div style="font-size:9px; color:rgba(255,255,255,0.5); text-align:center;">Hold to unlock screen time</div>
-        <div class="p-stat-row">
-          <div class="p-stat-item">
-            <div class="p-stat-num" style="background:linear-gradient(90deg,#E51A0F,#FFBF00); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">1</div>
-            <div class="p-stat-lbl">goals done</div>
-          </div>
-          <div class="p-stat-item">
-            <div class="p-stat-num">30</div>
-            <div class="p-stat-lbl">min/goal</div>
-          </div>
-          <div class="p-stat-item">
-            <div class="p-stat-num">🔥</div>
-            <div class="p-stat-lbl">streak</div>
-          </div>
-        </div>
-      </div>
+      <img class="phone-shot" src="/images/hero-child-dashboard.jpg" width="540" height="1174" alt="Activate Fitness dashboard with 24:41 of earned screen time and today's steps">
     </div>
-    <!-- Shield phone -->
     <div class="phone-mockup">
-      <div class="phone-screen" style="justify-content:center; align-items:center; gap:16px; text-align:center; background: #0a0a0a;">
-        <div style="font-size:36px;">🏃</div>
-        <div style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:22px; text-transform:uppercase; background:linear-gradient(90deg,#E51A0F,#FFBF00); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Get Moving!</div>
-        <div style="font-size:11px; color:rgba(255,255,255,0.5); line-height:1.5; max-width:140px;">Walk 10,000 steps to unlock your apps and earn screen time!</div>
-        <div style="margin-top:8px; padding:10px 20px; background:linear-gradient(90deg,#E51A0F,#E65C14,#FFBF00); border-radius:100px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.5px;">App Blocked</div>
-        <div style="font-size:10px; color:rgba(255,255,255,0.3); margin-top:4px;">Open Activate Fitness →</div>
-      </div>
+      <img class="phone-shot" src="/images/hero-screen-time-running.jpg" width="540" height="1174" alt="Screen time running with a live countdown and unused minutes saved in the bank">
     </div>
   </div>
   <div style="margin-top:60px; display:flex; gap:24px; flex-wrap:wrap; justify-content:center;">

@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow"> <!-- PREVIEW ONLY: Option D hero, not linked anywhere -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activate Fitness — Earn Screen Time. Stay Active.</title>
+<meta name="description" content="Activate Fitness turns physical activity into screen time rewards. Kids walk their daily step goal, unlock their apps — and adults can earn their own screen time in Active Mode. Apple HealthKit + Screen Time API.">
+<!-- Apple Smart App Banner — one-tap install banner for iOS Safari visitors -->
+<meta name="apple-itunes-app" content="app-id=6760926366">
+<!-- Open Graph — preview card when shared on iMessage, Slack, LinkedIn, Facebook, etc. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Activate Fitness">
+<meta property="og:title" content="Activate Fitness — Earn Screen Time. Stay Active.">
+<meta property="og:description" content="Turn physical activity into screen time rewards. For kids, for parents, for yourself — walk your steps, unlock your apps.">
+<meta property="og:url" content="https://activatefitnessapp.com">
+<meta property="og:image" content="https://activatefitnessapp.com/images/logo.png">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Activate Fitness — Earn Screen Time. Stay Active.">
+<meta name="twitter:description" content="Turn physical activity into screen time rewards. Walk your steps, unlock your apps — kids and adults alike.">
+<meta name="twitter:image" content="https://activatefitnessapp.com/images/logo.png">
+<!-- Theme color + iOS touch icon -->
+<meta name="theme-color" content="#0a0a0a">
+<link rel="apple-touch-icon" href="/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-red:   #E51A0F;
+    --brand-orange:#E65C14;
+    --brand-gold:  #FFBF00;
+    --dark:        #0a0a0a;
+    --dark-2:      #111111;
+    --dark-3:      #1a1a1a;
+    --dark-4:      #222222;
+    --white:       #ffffff;
+    --white-60:    rgba(255,255,255,0.6);
+    --white-20:    rgba(255,255,255,0.2);
+    --white-08:    rgba(255,255,255,0.08);
+    --grad: linear-gradient(90deg, var(--brand-red), var(--brand-orange), var(--brand-gold));
+    --grad-v: linear-gradient(180deg, var(--brand-red), var(--brand-orange), var(--brand-gold));
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body:    'Barlow', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  /* ─── NOISE OVERLAY ─────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+  /* ─── NAV ───────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--white-08);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    font-family: var(--font-display);
+    letter-spacing: -1px;
+  }
+  .nav-logo-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white-60);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-help-mobile, .nav-mobile, .nav-menu-btn, .mobile-menu { display: none; }
+  .nav-cta {
+    background: var(--grad);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.5px;
+  }
+  .nav-cta:hover { opacity: 0.9; }
+  /* ─── HERO ──────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse, rgba(230, 92, 20, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white-08);
+    border: 1px solid var(--white-20);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--brand-gold);
+    margin-bottom: 32px;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(60px, 10vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .gradient-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 300;
+    color: var(--white-60);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--grad);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 40px rgba(230, 92, 20, 0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 48px rgba(230, 92, 20, 0.5);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white-60);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    border: 1px solid var(--white-20);
+    padding: 16px 32px;
+    border-radius: 100px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { color: white; border-color: var(--white-60); }
+  .hero-phones {
+    margin-top: 80px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    animation: fadeInUp 0.8s 0.4s ease both;
+  }
+  /* Phone mockup */
+  .phone-mockup {
+    width: 200px;
+    background: var(--dark-3);
+    border-radius: 36px;
+    border: 2px solid var(--white-08);
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .phone-mockup.center {
+    width: 230px;
+    margin-top: -30px;
+    border-color: rgba(230,92,20,0.3);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(230,92,20,0.15);
+  }
+  .phone-screen {
+    background: #111;
+    min-height: 420px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .phone-screen.center-screen {
+    background: linear-gradient(180deg, #0d0d0d 0%, #111 100%);
+    min-height: 480px;
+  }
+  /* Simulated UI elements inside phones */
+  .p-chip {
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .p-steps-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid rgba(255,255,255,0.05);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .p-steps-ring::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 6px solid transparent;
+    border-top-color: #E65C14;
+    border-right-color: #FFBF00;
+    transform: rotate(-30deg);
+  }
+  .p-ring-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .p-ring-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+  .p-balance-card {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px;
+    text-align: center;
+  }
+  .p-balance-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 32px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .p-balance-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+  .p-play-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 30px rgba(230,92,20,0.5);
+    margin: 4px 0;
+  }
+  .p-stat-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .p-stat-item {
+    text-align: center;
+  }
+  .p-stat-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    color: white;
+  }
+  .p-stat-lbl {
+    font-size: 8px;
+    color: rgba(255,255,255,0.3);
+  }
+  /* Parent phone */
+  .p-child-card {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px;
+  }
+  .p-child-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .p-child-stat-line {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .p-child-stat-left {
+    font-size: 8px;
+    color: rgba(255,255,255,0.4);
+  }
+  .p-child-stat-right {
+    font-size: 8px;
+    font-weight: 700;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .p-progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .p-progress-fill {
+    height: 100%;
+    width: 73%;
+    background: var(--grad);
+    border-radius: 100px;
+  }
+  .p-action-btn {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+  /* ─── SECTION SHARED ─────────────────────────────── */
+  section {
+    padding: 100px 24px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brand-orange);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 18px;
+    color: var(--white-60);
+    font-weight: 300;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  /* ─── HOW IT WORKS ──────────────────────────────── */
+  #how-it-works { background: var(--dark-2); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .step-card {
+    background: var(--dark-3);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .step-card:hover { background: var(--dark-4); }
+  .step-card:first-child { border-radius: 24px 0 0 24px; }
+  .step-card:last-child  { border-radius: 0 24px 24px 0; }
+  .step-number {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--white-08);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+  }
+  .step-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.6;
+  }
+  .step-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .step-card:hover .step-accent { opacity: 1; }
+  /* ─── FEATURES ──────────────────────────────────── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--white-08);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-top: 64px;
+  }
+  .feature-card {
+    background: var(--dark-2);
+    padding: 40px 32px;
+    transition: background 0.3s;
+  }
+  .feature-card:hover { background: var(--dark-3); }
+  .feature-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--white-08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--white-08);
+  }
+  .feature-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.6;
+  }
+  /* ─── DUAL EXPERIENCE ───────────────────────────── */
+  #experience { background: var(--dark); }
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 64px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .dual-panel {
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dual-panel.parent { background: var(--dark-3); }
+  .dual-panel.child  { background: linear-gradient(135deg, #0f0a00 0%, #1a0e00 100%); border-left: 1px solid rgba(255,191,0,0.15); }
+  .dual-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .dual-panel.parent .dual-tag { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+  .dual-panel.child .dual-tag  { background: rgba(255,191,0,0.12); color: var(--brand-gold); }
+  .dual-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 40px;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    margin-bottom: 32px;
+  }
+  .dual-panel.child .dual-title {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .dual-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dual-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--white-60);
+    line-height: 1.5;
+  }
+  .dual-list li .check {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  /* ─── FAQ ────────────────────────────────────────── */
+  #faq { background: var(--dark-2); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .faq-item {
+    background: var(--dark-3);
+    padding: 32px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 4px;
+  }
+  .faq-item:hover { background: var(--dark-4); }
+  .faq-q {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    color: white;
+  }
+  .faq-a {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.7;
+  }
+  .faq-a a { color: var(--brand-gold); text-decoration: none; }
+  .faq-a a:hover { text-decoration: underline; }
+  /* ─── PRIVACY / SAFETY ──────────────────────────── */
+  #privacy-safety { background: var(--dark); }
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .safety-card {
+    background: var(--dark-2);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 36px 28px;
+  }
+  .safety-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  .safety-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+  .safety-desc {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.7;
+  }
+  /* ─── SUPPORT ────────────────────────────────────── */
+  #support { background: var(--dark-2); }
+  .support-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .support-card {
+    background: var(--dark);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .support-card:hover {
+    border-color: rgba(230,92,20,0.3);
+    transform: translateY(-4px);
+  }
+  .support-card-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+  .support-card-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+  .support-card-desc {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .support-link {
+    display: inline-block;
+    color: var(--brand-gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .support-link:hover { border-color: var(--brand-gold); }
+  /* ─── LEGAL DOCS ─────────────────────────────────── */
+  #legal { background: var(--dark); }
+  .legal-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .legal-card {
+    background: var(--dark-2);
+    border: 1px solid var(--white-08);
+    border-radius: 20px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .legal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad);
+  }
+  .legal-card-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+  }
+  .legal-card-date {
+    font-size: 12px;
+    color: var(--white-60);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .legal-card-summary {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .legal-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .legal-highlight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--white-60);
+  }
+  .legal-highlight::before {
+    content: '✓';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(230,92,20,0.15);
+    color: var(--brand-orange);
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--white-20);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--brand-orange);
+    background: rgba(230,92,20,0.05);
+  }
+  /* ─── LEGAL FULL PAGE ───────────────────────────── */
+  .legal-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 0;
+  }
+  .legal-page.active { display: block; }
+  .legal-page-header {
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--white-08);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+  }
+  .legal-page-back {
+    background: none;
+    border: 1px solid var(--white-20);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: border-color 0.2s;
+  }
+  .legal-page-back:hover { border-color: var(--white-60); }
+  .legal-page-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .legal-page-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+  .legal-page-content h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 52px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .legal-page-content .last-updated {
+    font-size: 13px;
+    color: var(--white-60);
+    margin-bottom: 48px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .legal-page-content h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-top: 48px;
+    border-top: 1px solid var(--white-08);
+    line-height: 1.1;
+  }
+  .legal-page-content h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: var(--brand-orange);
+  }
+  .legal-page-content p {
+    font-size: 15px;
+    color: var(--white-60);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .legal-page-content ul, .legal-page-content ol {
+    margin: 12px 0 12px 24px;
+  }
+  .legal-page-content li {
+    font-size: 15px;
+    color: var(--white-60);
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+  .legal-page-content strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .legal-highlight-box {
+    background: rgba(230,92,20,0.06);
+    border: 1px solid rgba(230,92,20,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .legal-highlight-box p { color: var(--white-60); margin: 0; }
+  .legal-highlight-box strong { color: var(--brand-gold); }
+  /* ─── CTA SECTION ────────────────────────────────── */
+  .cta-section {
+    background: var(--dark-2);
+    text-align: center;
+    padding: 120px 24px;
+  }
+  .cta-section h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 88px);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+  .cta-section p {
+    font-size: 18px;
+    color: var(--white-60);
+    margin-bottom: 48px;
+  }
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--white-08);
+    padding: 60px 48px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--white-60);
+    max-width: 260px;
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+  .footer-col-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white-60);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    color: var(--white-60);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--white-08);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white-08);
+    border: 1px solid var(--white-20);
+    border-radius: 12px;
+    padding: 10px 18px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .footer-app-badge:hover { background: rgba(255,255,255,0.12); }
+  .footer-app-badge span {
+    display: flex;
+    flex-direction: column;
+  }
+  .fab-sub { font-size: 10px; color: var(--white-60); letter-spacing: 0.5px; }
+  .fab-main { font-size: 15px; font-weight: 600; color: white; }
+  /* ─── ANIMATIONS ─────────────────────────────────── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 40px rgba(230, 92, 20, 0.3); }
+    50%       { box-shadow: 0 0 80px rgba(230, 92, 20, 0.6); }
+  }
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  /* ─── WEARABLE CARDS GRID ────────────────────────── */
+  .wearable-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .wearable-card {
+    background: var(--dark-2);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wearable-card-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); }
+  .wearable-card-icon { font-size: 40px; }
+  .wearable-card-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    line-height: 1.1;
+  }
+  .wearable-card-desc {
+    font-size: 14px;
+    color: var(--white-60);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .wearable-badge-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,191,0,0.1);
+    border: 1px solid rgba(255,191,0,0.25);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--brand-gold);
+    width: fit-content;
+  }
+  .wearable-badge-grey {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    width: fit-content;
+  }
+  /* ─── RING BONUS CALLOUT ─────────────────────────── */
+  .ring-bonus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 32px;
+    background: linear-gradient(135deg, #0f0a00, #1a0e00);
+    border: 1px solid rgba(255,191,0,0.2);
+    border-radius: 24px;
+    padding: 48px;
+  }
+  .ring-bonus-steps {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px 24px;
+  }
+  .ring-bonus-steps-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 12px;
+  }
+  .ring-bonus-step-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--white-60);
+    margin-bottom: 10px;
+  }
+  .ring-bonus-step-row:last-child { margin-bottom: 0; }
+  .ring-step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ring-bonus-note {
+    background: rgba(255,191,0,0.06);
+    border: 1px solid rgba(255,191,0,0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+  /* ─── SUPPORT INFO GRID ──────────────────────────── */
+  .support-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 48px;
+    padding: 40px;
+    background: var(--dark-3);
+    border-radius: 20px;
+    border: 1px solid var(--white-08);
+  }
+  .support-info-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+  }
+  .support-info-body {
+    font-size: 15px;
+    color: var(--white-60);
+    line-height: 1.6;
+  }
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 420px) {
+    .nav-logo-text { font-size: 16px; }
+    .nav-help-mobile { padding: 8px 12px !important; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-mobile { display: flex; align-items: center; gap: 10px; flex: none; }
+    .nav-logo-text { white-space: nowrap; }
+    .nav-help-mobile { white-space: nowrap; }
+    .nav-menu-btn {
+      display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 44px; height: 40px; padding: 0 11px; border-radius: 12px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06);
+    }
+    .nav-menu-btn span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: transform .2s, opacity .2s; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu:not([hidden]) {
+      display: flex; flex-direction: column; position: fixed; z-index: 999;
+      top: 72px; left: 12px; right: 12px; padding: 8px;
+      background: rgba(17,17,17,0.97); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      max-height: calc(100vh - 90px); overflow-y: auto;
+    }
+    .mobile-menu a {
+      color: #fff; text-decoration: none; font-weight: 600; font-size: 17px;
+      padding: 14px 16px; border-radius: 12px;
+    }
+    .mobile-menu a:active { background: rgba(255,255,255,0.08); }
+    .mobile-menu .mobile-menu-cta {
+      margin-top: 6px; text-align: center; color: #fff;
+      background: linear-gradient(90deg, #E51A0F, #E65C14, #FFBF00);
+    }
+    .nav-help-mobile {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--white); text-decoration: none; font-weight: 600; font-size: 14px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06);
+    }
+    .hero h1 { font-size: 54px; }
+    .hero-phones { display: none; }
+    .steps-grid { grid-template-columns: 1fr; gap: 2px; }
+    .step-card:first-child { border-radius: 16px 16px 0 0; }
+    .step-card:last-child  { border-radius: 0 0 16px 16px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .dual-grid { grid-template-columns: 1fr; }
+    .dual-panel { padding: 40px 28px; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .support-cards { grid-template-columns: 1fr; }
+    .legal-cards { grid-template-columns: 1fr; }
+    footer { padding: 40px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .legal-page-header { padding: 16px 20px; }
+    .legal-page-content { padding: 40px 20px 80px; }
+    .legal-page-content h1 { font-size: 38px; }
+    /* Wearable cards — single column on mobile */
+    .wearable-cards-grid {
+      grid-template-columns: 1fr;
+      border-radius: 16px;
+    }
+    .wearable-card { padding: 32px 24px; }
+    .wearable-card:first-child { border-radius: 16px 16px 0 0; }
+    .wearable-card:last-child  { border-radius: 0 0 16px 16px; }
+    /* Ring bonus — stack on mobile */
+    .ring-bonus-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 32px 24px;
+      border-radius: 16px;
+    }
+    /* Support info — stack on mobile */
+    .support-info-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 28px 24px;
+    }
+    .support-info-title { font-size: 22px; }
+  }
+  /* Tablet — 2 cols for wearable cards */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .wearable-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ring-bonus-grid { padding: 36px; gap: 32px; }
+  }
+  /* ─── DEMO VIDEO ─────────────────────────────────── */
+  .demo-video-wrap {
+    max-width: 340px;
+    margin: 56px auto 0;
+    border-radius: 32px;
+    overflow: hidden;
+    background: #000;
+    line-height: 0;
+    border: 2px solid rgba(230,92,20,0.3);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(230,92,20,0.15);
+  }
+  .demo-video-wrap video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+  /* ─── MISC ───────────────────────────────────────── */
+  .gradient-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--white-08);
+    margin: 0;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(255,191,0,0.1);
+    border: 1px solid rgba(255,191,0,0.25);
+    color: var(--brand-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+  .apple-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--white-60);
+  }
+  /* ─── HERO DEMO (Option D, ADDED 12/18/26) ───────── */
+  .afd { margin: 72px auto 0; max-width: 1080px; animation: fadeInUp 0.8s 0.4s ease both; position: relative; }
+  .afd-hint { font-size: 15px; color: var(--white-60); margin-bottom: 28px; }
+  .afd-stage { display: grid; grid-template-columns: 1fr 270px 1fr; gap: 48px; align-items: center; }
+  .afd-label { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-orange); }
+  .afd-watch-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .afd-watch-col > .afd-label { color: var(--white-60); }
+  .afd-watch { position: relative; width: 200px; height: 236px; }
+  .afd-band { position: absolute; left: 58px; width: 84px; height: 34px; background: #1d1d1d; }
+  .afd-band.top { top: 0; border-radius: 12px 12px 4px 4px; }
+  .afd-band.bottom { bottom: 0; border-radius: 4px 4px 12px 12px; }
+  .afd-face { position: absolute; left: 16px; top: 24px; width: 158px; height: 178px; border-radius: 42px; background: #050505; border: 5px solid #2c2c2c; box-shadow: 0 30px 60px rgba(0,0,0,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: box-shadow .4s; }
+  .afd.s1 .afd-face { box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 50px rgba(230,92,20,0.5); }
+  .afd-ring { width: 98px; height: 98px; }
+  .afd-watch-steps { font-family: var(--font-display); font-weight: 900; font-size: 28px; line-height: 1; }
+  .afd-watch-unit { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--white-60); }
+  .afd-watch-cap { font-size: 14px; color: var(--white-60); line-height: 1.45; max-width: 240px; }
+  .afd-phone { position: relative; width: 270px; aspect-ratio: 540 / 1173; border-radius: 44px; border: 2px solid rgba(230,92,20,0.35); overflow: hidden; background: #000; container-type: inline-size; box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 80px rgba(230,92,20,0.15); transition: border-color .4s, box-shadow .4s; justify-self: center; }
+  .afd.open .afd-phone { border-color: rgba(255,191,0,0.6); box-shadow: 0 40px 90px rgba(0,0,0,0.7), 0 0 90px rgba(255,191,0,0.28); }
+  .afd-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .35s ease; }
+  .afd-shot.on { opacity: 1; }
+  .afd-live { position: absolute; opacity: 0; transition: opacity .35s ease; font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif; font-weight: 800; line-height: 1; white-space: nowrap; }
+  .afd-clock { left: 0; right: 0; top: 25%; transform: translateY(-52%); text-align: center; font-size: 20cqw; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 3cqw rgba(230,92,20,0.55)); }
+  .afd-psteps { color: #fff; font-size: 15.5cqw; letter-spacing: -0.2cqw; transform: translateY(-50%); }
+  .afd-psteps.earn { left: 28%; top: 94.9%; }
+  .afd-psteps.play { left: 27%; top: 78.5%; }
+  .afd.s1 .afd-clock, .afd.s2 .afd-clock, .afd.s3 .afd-clock,
+  .afd.s1 .afd-psteps, .afd.s2 .afd-psteps, .afd.s3 .afd-psteps { opacity: 1; }
+  .afd-panel { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+  .afd-bank { background: var(--dark-2); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 22px 24px; }
+  .afd-bank-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .afd-steps-mini { font-size: 13px; color: var(--white-60); }
+  .afd-bank-clock { font-family: var(--font-display); font-weight: 900; font-size: 80px; line-height: 1; margin-top: 6px; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-variant-numeric: tabular-nums; }
+  .afd-bar { height: 8px; border-radius: 8px; background: #262626; margin-top: 14px; overflow: hidden; }
+  .afd-bar > div { height: 100%; width: 0; background: var(--grad); border-radius: 8px; }
+  .afd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .afd-tile { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #171717; border: 1px solid var(--white-08); transition: background .3s, border-color .3s; }
+  .afd-tile svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: #ff6b5f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .afd-tile .shackle { transition: transform .3s; transform-origin: 16px 11px; }
+  .afd-tile b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 18px; text-transform: uppercase; line-height: 1; }
+  .afd-tile span { display: block; font-size: 12px; color: var(--white-60); margin-top: 3px; }
+  .afd.open .afd-tile { background: rgba(230,92,20,0.14); border-color: rgba(255,191,0,0.4); }
+  .afd.open .afd-tile svg { stroke: var(--brand-gold); }
+  .afd.open .afd-tile .shackle { transform: translateY(-3px) rotate(-28deg); }
+  .afd.open .afd-tile span { color: var(--brand-gold); }
+  .afd-copy { border-left: 3px solid var(--brand-orange); padding: 4px 0 4px 16px; min-height: 88px; }
+  .afd-copy-title { font-family: var(--font-display); font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1.05; }
+  .afd-copy-desc { font-size: 15px; color: var(--white-60); line-height: 1.5; margin-top: 6px; }
+  .afd-controls { margin: 40px auto 0; max-width: 960px; display: flex; flex-direction: column; gap: 18px; }
+  .afd-track { display: flex; align-items: center; gap: 22px; }
+  .afd-play { flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; background: var(--grad); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(230,92,20,0.4); }
+  .afd-play svg { width: 22px; height: 22px; fill: #fff; }
+  .afd-play .i-pause, .afd.playing .afd-play .i-play { display: none; }
+  .afd.playing .afd-play .i-pause { display: block; }
+  .afd-play:focus-visible, .afd-chip:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 4px; }
+  .afd-range { -webkit-appearance: none; appearance: none; flex: 1; height: 10px; border-radius: 10px; outline: none; margin: 0; cursor: pointer;
+    background: linear-gradient(90deg,#4a1410 0 20%,#E65C14 20%,#FFBF00 50%,#E65C14 50%,#7a2a0c 85%,#4a1410 85%); }
+  .afd-range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 5px solid var(--brand-orange); box-shadow: 0 0 24px rgba(255,191,0,0.7); cursor: grab; }
+  .afd-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid var(--brand-orange); cursor: grab; }
+  .afd-range:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 8px; }
+  .afd-chips { display: flex; justify-content: space-between; gap: 8px; padding-left: 82px; }
+  .afd-chip { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; border-radius: 100px; padding: 10px 16px; min-height: 44px; cursor: pointer; background: #161616; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.12); transition: all .2s; }
+  .afd-chip.on { background: var(--grad); color: #fff; border-color: transparent; }
+  .afd-note { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 18px; }
+  @media (max-width: 900px) {
+    .afd { margin-top: 56px; }
+    .afd-stage { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
+    .afd-watch-col { display: none; }
+    .afd-phone { width: 240px; }
+    .afd-panel { width: 100%; max-width: 420px; }
+    .afd-bank-clock { font-size: 64px; }
+    .afd-controls { position: sticky; bottom: 12px; background: rgba(10,10,10,0.92); border: 1px solid var(--white-08); border-radius: 24px; padding: 14px; margin-top: 28px; backdrop-filter: blur(8px); }
+    .afd-chips { padding-left: 0; flex-wrap: wrap; justify-content: center; }
+    .afd-chip { font-size: 13px; padding: 8px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .afd, .afd-shot, .afd-live, .afd-tile, .afd-tile svg, .afd-tile .shackle, .afd-face, .afd-phone, .afd-chip { transition: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+<!-- ════════════════════════════════════════════════ NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="data:image/png;base64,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" alt="Activate Fitness" style="width:40px;height:40px;border-radius:10px;display:block;">
+    <span class="nav-logo-text">Activate Fitness</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#demo">Watch</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#wearables">Wearables</a></li>
+    <li><a href="#experience">Who It's For</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="/help/">Help</a></li>
+    <li><a href="#legal">Privacy & Terms</a></li>
+    <li><a href="https://apps.apple.com/app/id6760926366" class="nav-cta" target="_blank" rel="noopener">Download Free</a></li>
+  </ul>
+  <!-- ADDED 11/6/26: phones hide .nav-links, so Help gets its own button there. -->
+  <!-- UPDATED 11/8/26: plus a ☰ menu with every section, for phones. -->
+  <div class="nav-mobile">
+    <a href="/help/" class="nav-help-mobile">&#10067; Help</a>
+    <button class="nav-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#demo">Watch</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#features">Features</a>
+  <a href="#wearables">Wearables</a>
+  <a href="#experience">Who It's For</a>
+  <a href="#faq">FAQ</a>
+  <a href="/help/">Help Center</a>
+  <a href="#support">Contact Support</a>
+  <a href="#legal">Privacy &amp; Terms</a>
+  <a href="https://apps.apple.com/app/id6760926366" class="mobile-menu-cta" target="_blank" rel="noopener">Download Free</a>
+</div>
+<!-- ════════════════════════════════════════════════ HERO -->
+<section class="hero" id="home">
+  <!-- UPDATED 12/18/26: interactive "watch it work" hero (Option D). One loop:
+       apps locked -> steps earn minutes -> tap play -> countdown -> relock.
+       Screens are real app screenshots (images/hero-demo/); the phone's clock
+       and step count are drawn live on top of them. -->
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    🏃 Free on the App Store · No Ads · No Subscription
+  </div>
+  <h1>
+    Move. Earn. Play.<br>
+    <span class="gradient-text">Repeat.</span>
+  </h1>
+  <p class="hero-sub">
+    Activate Fitness keeps the apps you choose locked until you move. Walk to earn screen time — for your kids, or for yourself.
+  </p>
+  <div class="hero-actions">
+    <a href="https://apps.apple.com/app/id6760926366" class="btn-primary" target="_blank" rel="noopener">
+      ⬇ Download Free on iPhone
+    </a>
+    <a href="#how-it-works" class="btn-secondary">
+      See How It Works →
+    </a>
+  </div>
+
+  <div class="afd" id="afd" aria-label="Interactive demo: how Activate Fitness works">
+    <p class="afd-hint">Drag the slider or press play to watch a day with Activate Fitness</p>
+    <div class="afd-stage">
+      <div class="afd-watch-col" aria-hidden="true">
+        <div class="afd-label">Your wearable</div>
+        <div class="afd-watch">
+          <div class="afd-band top"></div><div class="afd-band bottom"></div>
+          <div class="afd-face">
+            <svg viewBox="0 0 140 140" class="afd-ring">
+              <circle cx="70" cy="70" r="58" fill="none" stroke="#3a0f0a" stroke-width="16"/>
+              <circle id="afdRing" cx="70" cy="70" r="58" fill="none" stroke="#E65C14" stroke-width="16" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 70 70)"/>
+            </svg>
+            <div class="afd-watch-steps" id="afdWatchSteps">0</div>
+            <div class="afd-watch-unit">steps</div>
+          </div>
+        </div>
+        <div class="afd-watch-cap">Apple Watch, Fitbit, Garmin, Oura — or just your iPhone</div>
+      </div>
+
+      <div class="afd-phone" id="afdPhone">
+        <img class="afd-shot on" data-s="0" src="/images/hero-demo/locked.jpg" alt="Home screen with social apps locked by Activate Fitness" width="540" height="1169">
+        <img class="afd-shot" data-s="1" src="/images/hero-demo/earn.jpg" alt="Activate Fitness dashboard showing screen time earned" width="540" height="1173" loading="lazy">
+        <img class="afd-shot" data-s="2" src="/images/hero-demo/play.jpg" alt="Screen time running with a live countdown" width="540" height="1173" loading="lazy">
+        <img class="afd-shot" data-s="4" src="/images/hero-demo/relock.jpg" alt="Time to Get Moving screen shown when screen time runs out" width="540" height="1169" loading="lazy">
+        <div class="afd-live afd-clock" id="afdPhoneClock" aria-hidden="true">0:00</div>
+        <div class="afd-live afd-psteps earn" id="afdPhoneSteps" aria-hidden="true">0</div>
+      </div>
+
+      <div class="afd-panel">
+        <div class="afd-bank">
+          <div class="afd-bank-top"><span class="afd-label" id="afdClockLabel">In your bank</span><span class="afd-steps-mini" id="afdStepsMini">0 steps</span></div>
+          <div class="afd-bank-clock" id="afdClock">0:00</div>
+          <div class="afd-bar"><div id="afdBar"></div></div>
+        </div>
+        <div class="afd-tiles" id="afdTiles">
+          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Social</b><span>Locked</span></div></div>
+          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Video</b><span>Locked</span></div></div>
+          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Games</b><span>Locked</span></div></div>
+          <div class="afd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Shows</b><span>Locked</span></div></div>
+        </div>
+        <div class="afd-copy" aria-live="polite">
+          <div class="afd-copy-title" id="afdTitle">Apps start locked</div>
+          <div class="afd-copy-desc" id="afdDesc">The apps you choose — social, video, games — stay locked. Calls, texts and maps always work.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="afd-controls">
+      <div class="afd-track">
+        <button type="button" class="afd-play" id="afdPlay" aria-label="Play the demo">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <input type="range" id="afdRange" class="afd-range" min="0" max="100" step="0.1" value="0" aria-label="Scrub through a day with Activate Fitness">
+      </div>
+      <div class="afd-chips" id="afdChips">
+        <button type="button" class="afd-chip on" data-t="8">1 · Locked</button>
+        <button type="button" class="afd-chip" data-t="35">2 · Earn</button>
+        <button type="button" class="afd-chip" data-t="50">3 · Play</button>
+        <button type="button" class="afd-chip" data-t="70">4 · Use</button>
+        <button type="button" class="afd-chip" data-t="93">5 · Relock</button>
+      </div>
+    </div>
+    <p class="afd-note">Example: every 1,000 steps earns 10 minutes. Parents, or you in Active Mode, set the goal.</p>
+  </div>
+
+  <div style="margin-top:60px; display:flex; gap:24px; flex-wrap:wrap; justify-content:center;">
+    <div class="apple-badge">🍎 Requires iOS 17+</div>
+    <div class="apple-badge">❤️ Uses Apple HealthKit</div>
+    <div class="apple-badge">🔒 Uses Screen Time API</div>
+    <div class="apple-badge">⌚ Wearable Support</div>
+    <div class="apple-badge">👤 Active Mode for Adults</div>
+    <div class="apple-badge">💰 Free to Download</div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ DEMO VIDEO -->
+<section id="demo" style="background: var(--dark);">
+  <div class="container">
+    <div class="animate-on-scroll" style="text-align:center;">
+      <span class="section-label">See It In Action</span>
+      <h2 class="section-title">Move More.<br><span class="gradient-text">Earn More Screen Time.</span></h2>
+    </div>
+    <div class="demo-video-wrap animate-on-scroll">
+      <video controls playsinline preload="metadata"
+             poster="/images/activate-fitness-how-it-works-poster.jpg">
+        <source src="/videos/activate-fitness-how-it-works.mp4" type="video/mp4">
+        Your browser doesn't support video.
+        <a href="/videos/activate-fitness-how-it-works.mp4">Download it here</a>.
+      </video>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">The System</span>
+      <h2 class="section-title">How It<br><span class="gradient-text">Works</span></h2>
+      <p class="section-subtitle">A simple loop that builds healthy habits without constant battles.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card animate-on-scroll">
+        <span class="step-number">01</span>
+        <div class="step-icon">👤</div>
+        <h3 class="step-title">Parent Sets Up</h3>
+        <p class="step-desc">Create your account, add your child's profile, and set a daily step goal. Choose which apps to restrict when the balance hits zero — individual apps or whole categories like Games or Social.</p>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step-card animate-on-scroll">
+        <span class="step-number">02</span>
+        <div class="step-icon">📱</div>
+        <h3 class="step-title">Pair the Device</h3>
+        <p class="step-desc">Your phone makes a 6-digit pairing code when you add your child. Install Activate Fitness on your child's iPhone, tap "Setting up a child's device?" and enter it. Grant HealthKit and Screen Time access — and the system is live.</p>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step-card animate-on-scroll">
+        <span class="step-number">03</span>
+        <div class="step-icon">🏃</div>
+        <h3 class="step-title">Kid Gets Moving</h3>
+        <p class="step-desc">The child's iPhone automatically tracks steps via Apple HealthKit throughout the day. When they reach their step goal, screen time is instantly added to their balance. Walk more, earn more.</p>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step-card animate-on-scroll">
+        <span class="step-number">04</span>
+        <div class="step-icon">🎮</div>
+        <h3 class="step-title">Unlock Screen Time</h3>
+        <p class="step-desc">With minutes in their balance, the child holds the play button to unlock their apps. A live countdown shows exactly how much time remains. When it hits zero, apps are automatically blocked again.</p>
+        <div class="step-accent"></div>
+      </div>
+    </div>
+    <!-- ADDED 7/16/26: Active Mode marketing — solo/adult path -->
+    <div class="animate-on-scroll" style="margin-top: 24px; background: var(--dark-3); border: 1px solid rgba(255,191,0,0.2); border-radius: 16px; padding: 24px 32px; display: flex; align-items: center; gap: 20px;">
+      <div style="font-size: 32px; flex-shrink: 0;">👤</div>
+      <div>
+        <div style="font-family: var(--font-display); font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;">No Kids? Use It For Yourself.</div>
+        <div style="font-size: 14px; color: var(--white-60); line-height: 1.6;">Adults can create a profile "For Myself" and flip into <strong style="color: var(--brand-gold);">Active Mode</strong> — set your own step goal, pick the apps you want to earn, and hold yourself to it. Same rewards loop, no pairing, no second device. It runs right on your own iPhone.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ FEATURES -->
+<section id="features" style="background: var(--dark-2);">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">Everything<br>Families <span class="gradient-text">Need</span></h2>
+    </div>
+    <div class="features-grid animate-on-scroll">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📊</div>
+        <h3 class="feature-title">Activity Goal Generator</h3>
+        <p class="feature-desc">Not sure what step goal to set? Our built-in generator analyzes your child's age, activity level, and actual step history to recommend a personalized, achievable daily target.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🌙</div>
+        <h3 class="feature-title">Scheduled Lockouts</h3>
+        <p class="feature-desc">Set automatic bedtime and school hours lockouts. Apps are blocked on schedule regardless of screen time balance — no arguments, no exceptions. Weekday-only school mode included.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🎁</div>
+        <h3 class="feature-title">Bonus Screen Time</h3>
+        <p class="feature-desc">Reward great behavior, good grades, or completed chores with bonus minutes. Parents can add time directly from the dashboard anytime — it's your system to control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📱</div>
+        <h3 class="feature-title">App Restriction Picker</h3>
+        <p class="feature-desc">Pick specific apps or entire Apple-defined categories like Games, Social Networking, or Entertainment. Categories auto-cover new apps your child downloads — no manual updates needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📈</div>
+        <h3 class="feature-title">Activity History</h3>
+        <p class="feature-desc">Both parents and kids can review daily step totals, goals completed, screen time earned, and overall progress over time. Transparency builds trust and motivation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔔</div>
+        <h3 class="feature-title">Smart Notifications</h3>
+        <p class="feature-desc">Kids get notified when they earn screen time, when their balance is running low, and when scheduled lockouts begin. Parents are alerted if Screen Time permissions are changed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔐</div>
+        <h3 class="feature-title">Parent PIN Protection</h3>
+        <p class="feature-desc">A required PIN protects all parent settings. Kids can't change goals, remove restrictions, or add time themselves. The parent dashboard stays locked on child devices.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📟</div>
+        <h3 class="feature-title">One-Tap Widgets</h3>
+        <p class="feature-desc">Home Screen widgets show the balance, steps and a live countdown — and kids can start 5, 10 or 15 minutes or pause with one tap, without opening the app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">⌚</div>
+        <h3 class="feature-title">Wearable Support</h3>
+        <p class="feature-desc">Supports Apple Watch, Fitbit, Garmin, Whoop, Oura, and more. Steps sync automatically through Apple Health. Apple Watch users unlock an exclusive Ring Bonus reward.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔗</div>
+        <h3 class="feature-title">Multi-Device Support</h3>
+        <p class="feature-desc">Multiple children, multiple devices — each child gets their own profile and paired device. Manage all of them from a single parent account on your iPhone.</p>
+      </div>
+      <!-- ADDED 7/16/26: Active Mode + Parental Pause feature cards -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap">👤</div>
+        <h3 class="feature-title">Active Mode for Adults</h3>
+        <p class="feature-desc">Use Activate Fitness for yourself — no kids required. Create a "For Myself" profile, set your own step goal and app restrictions, then toggle between managing the family (Admin Mode) and earning your own screen time (Active Mode).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">⏸️</div>
+        <h3 class="feature-title">Parental Pause</h3>
+        <p class="feature-desc">Need devices down for dinner, homework, or family time? Pause a child's screen time instantly from your dashboard — their apps lock the moment the notification arrives, and every earned minute is saved. Release it just as fast.</p>
+      </div>
+      <!-- ADDED 10/26/26: streaks, goal suggestions, Impact Report -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔥</div>
+        <h3 class="feature-title">Streaks</h3>
+        <p class="feature-desc">Hit the step goal day after day to build a streak, with a celebration at each milestone. A simple, visible reason to get moving again tomorrow.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🎯</div>
+        <h3 class="feature-title">Goal Suggestions</h3>
+        <p class="feature-desc">Set an ideal daily screen time, and once a month Activate Fitness suggests a higher step goal if your child is regularly using more. Apply it with one tap, or keep the current goal.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📊</div>
+        <h3 class="feature-title">Monthly Impact Report</h3>
+        <p class="feature-desc">Each month, compare average daily steps (and Exercise ring closures with an Apple Watch) with the weeks before Activate Fitness, plus goals reached and screen time earned and used, in a card you can share.</p>
+      </div>
+      <!-- ADDED 10/25/26: Quick Play + own-phone step counting -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap">⏱️</div>
+        <h3 class="feature-title">Quick Play Sessions</h3>
+        <p class="feature-desc">Use just part of the bank: start 5, 10, 15 minutes or more, and the rest stays saved for later. Sessions end on their own and lock the apps again.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📍</div>
+        <h3 class="feature-title">Only Their Own Steps</h3>
+        <p class="feature-desc">Steps count only from your child's own phone or chosen wearable — never from another family member's iPhone that shares the same Apple ID.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ WEARABLES -->
+<section id="wearables" style="background: var(--dark-3);">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Wearable Support</span>
+      <h2 class="section-title">Works With Your<br>Family's <span class="gradient-text">Wearable</span></h2>
+      <p class="section-subtitle">Activate Fitness works with the wearable your child — or you — already has. Steps sync automatically through Apple Health — no extra setup.</p>
+    </div>
+    <div class="wearable-cards-grid animate-on-scroll">
+      <div class="wearable-card">
+        <div class="wearable-card-accent"></div>
+        <div class="wearable-card-icon">⌚</div>
+        <h3 class="wearable-card-title">Apple Watch</h3>
+        <p class="wearable-card-desc">Steps sync automatically through Apple Health. Apple Watch users also unlock the exclusive <strong style="color: var(--brand-gold);">Ring Bonus</strong> — close the Exercise ring and earn extra screen time, once per day.</p>
+        <div class="wearable-badge-gold">⭐ Ring Bonus Available</div>
+      </div>
+      <div class="wearable-card">
+        <div class="wearable-card-icon">🏃</div>
+        <h3 class="wearable-card-title">Fitbit, Garmin, Whoop & Oura</h3>
+        <p class="wearable-card-desc">Fitbit, Garmin, Whoop, and Oura all sync steps to Apple Health automatically. Enable Apple Health sharing once in the wearable's companion app — for Fitbit that's the Google Health app (formerly Fitbit) — and Activate Fitness reads the data instantly. Nothing else to configure.</p>
+        <div class="wearable-badge-grey">✓ Auto-syncs via Apple Health</div>
+      </div>
+      <div class="wearable-card">
+        <div class="wearable-card-icon">📱</div>
+        <h3 class="wearable-card-title">Just Your iPhone</h3>
+        <p class="wearable-card-desc">No wearable? No problem. The iPhone's built-in motion sensor tracks steps all day automatically — nothing to buy or pair. A wearable adds accuracy and is harder to fool, but your phone alone is all you need to start.</p>
+        <div class="wearable-badge-grey">✓ No wearable required</div>
+      </div>
+    </div>
+    <!-- Ring Bonus callout -->
+    <div class="ring-bonus-grid animate-on-scroll">
+      <div>
+        <div class="wearable-badge-gold" style="margin-bottom: 20px;">Apple Watch Exclusive</div>
+        <h3 style="font-family: var(--font-display); font-weight: 900; font-size: clamp(32px, 4vw, 48px); text-transform: uppercase; letter-spacing: -0.5px; line-height: 1; margin-bottom: 16px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Apple Watch Ring Bonus</h3>
+        <p style="font-size: 16px; color: var(--white-60); line-height: 1.7;">When your child closes their Apple Watch <strong style="color: white;">Exercise ring</strong> — 30 minutes of activity — they earn a one-time daily bonus on top of their regular step rewards. Parents set how many minutes the bonus is worth. It stacks with normal step goal earnings so active kids are rewarded even more.</p>
+      </div>
+      <div>
+        <div class="ring-bonus-steps">
+          <div class="ring-bonus-steps-title">How It Works</div>
+          <div class="ring-bonus-step-row"><span class="ring-step-num">1</span> Child closes Apple Watch Exercise ring</div>
+          <div class="ring-bonus-step-row"><span class="ring-step-num">2</span> Activate Fitness detects ring closure via HealthKit</div>
+          <div class="ring-bonus-step-row"><span class="ring-step-num">3</span> Bonus minutes added to their balance — once per day</div>
+        </div>
+        <div class="ring-bonus-note">
+          <strong style="color: var(--brand-gold);">Parent configures:</strong> Choose 5, 10, 15, or 20 bonus minutes per ring closure. Works alongside the regular step goal — kids can earn both on the same day. In Active Mode, closing your own Exercise ring earns your bonus the same way.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="experience">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Two Experiences</span>
+      <h2 class="section-title">Built For The<br>Whole <span class="gradient-text">Family</span></h2>
+      <p class="section-subtitle">One app, three experiences — a command center for parents, a game-like dashboard for kids, and Active Mode for you.</p>
+    </div>
+    <div class="dual-grid animate-on-scroll">
+      <div class="dual-panel parent">
+        <div class="dual-tag">For Parents</div>
+        <h3 class="dual-title">You're in<br>Control</h3>
+        <ul class="dual-list">
+          <li><span class="check">✓</span>Set and adjust daily step goals at any time</li>
+          <li><span class="check">✓</span>Choose exactly which apps get restricted</li>
+          <li><span class="check">✓</span>Configure bedtime and school hours lockouts</li>
+          <li><span class="check">✓</span>Add bonus screen time as a reward instantly</li>
+          <li><span class="check">✓</span>View activity history and daily step totals</li>
+          <li><span class="check">✓</span>Get a monthly goal suggestion and Impact Report</li>
+          <li><span class="check">✓</span>Pause screen time instantly for dinner or homework</li>
+          <li><span class="check">✓</span>Manage multiple children from one account</li>
+          <li><span class="check">✓</span>PIN-protect all settings from curious kids</li>
+          <li><span class="check">✓</span>Receive alerts if permissions are changed</li>
+        </ul>
+      </div>
+      <div class="dual-panel child">
+        <div class="dual-tag">For Kids</div>
+        <h3 class="dual-title">Get Moving,<br>Get Playing</h3>
+        <ul class="dual-list">
+          <li><span class="check">✓</span>Watch steps count up toward your daily goal</li>
+          <li><span class="check">✓</span>See exactly how many more steps earn more time</li>
+          <li><span class="check">✓</span>Hold the play button to unlock earned screen time</li>
+          <li><span class="check">✓</span>Live countdown timer shows remaining balance</li>
+          <li><span class="check">✓</span>Pause your timer anytime and come back later</li>
+          <li><span class="check">✓</span>Goal celebration animations when you hit your target</li>
+          <li><span class="check">✓</span>Lock Screen widget shows time remaining</li>
+          <li><span class="check">✓</span>View your own activity history and progress</li>
+          <li><span class="check">✓</span>Build a streak by hitting the goal every day</li>
+          <li><span class="check">✓</span>Start 5, 10 or 15 minutes right from the widget</li>
+        </ul>
+      </div>
+      <!-- ADDED 7/16/26: Active Mode panel — adult self-use -->
+      <div class="dual-panel parent" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,191,0,0.15);">
+        <div class="dual-tag" style="background: rgba(255,191,0,0.12); color: var(--brand-gold);">For Yourself · Active Mode</div>
+        <h3 class="dual-title">Your Rules,<br>Your Reward</h3>
+        <ul class="dual-list">
+          <li><span class="check">✓</span>Create a "For Myself" profile on your own account — no pairing, no second device</li>
+          <li><span class="check">✓</span>Set your own step goal and choose which apps you have to earn</li>
+          <li><span class="check">✓</span>Toggle anytime between Admin Mode (managing the family) and Active Mode (earning your time)</li>
+          <li><span class="check">✓</span>Apple Watch Ring Bonus works on your own rings too</li>
+          <li><span class="check">✓</span>Switching back to Admin Mode pauses your session — your minutes wait for you</li>
+          <li><span class="check">✓</span>A commitment tool you control — your restrictions, your call, adjustable anytime</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">Frequently<br><span class="gradient-text">Asked</span></h2>
+    </div>
+    <div class="faq-grid animate-on-scroll">
+      <div class="faq-item">
+        <div class="faq-q">What devices does Activate Fitness work on?</div>
+        <div class="faq-a">Activate Fitness requires iPhone running iOS 17 or later. Both the parent's device and the child's device need the app installed. The Screen Time API and HealthKit features require iOS 17+.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which phone do I set up first?</div>
+        <div class="faq-a">Yours. Sign in on your phone and add your child; a 6-digit pairing code appears at the end. Then open Activate Fitness on your child's iPhone, tap "Setting up a child's device?" and enter the code. If you opened it on their iPhone first, tap "Don't have a code?" for step-by-step help. Codes expire after 10 minutes; tap Add Device in your child's profile for a new one. <a href="/help/setup/">Full setup guide</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does step tracking work?</div>
+        <div class="faq-a">With your permission, Activate Fitness reads your child's daily step total from Apple Health — counted by their iPhone's built-in motion sensor or the wearable you choose. Only steps from their own phone or wearable count, even if other family devices share the same Apple ID. With an Apple Watch, exercise minutes and whether the Exercise ring was closed are used for the optional Ring Bonus. No extra hardware is needed.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can my child bypass the app restrictions?</div>
+        <div class="faq-a">Activate Fitness uses Apple's official Screen Time API — the same technology Apple uses in built-in parental controls. Like any parental control system, a determined child with the device passcode could potentially bypass it, which is why we recommend keeping passcodes private and using iOS's own Screen Time passcode as a secondary layer.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What happens to screen time at midnight?</div>
+        <div class="faq-a">Screen time balances reset to zero at midnight each day. Any unused minutes do not carry over. Step counts also reset daily. This encourages consistent daily activity rather than banking time.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if my child walks a lot but I want to cap their total screen time?</div>
+        <div class="faq-a">You can use the activity goal generator to set a "max daily screen time" — this is used to calculate how many minutes per goal your child earns, effectively setting an implicit cap. You can also use Scheduled Lockouts to enforce hard cutoffs at bedtime regardless of remaining balance.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I manage more than one child?</div>
+        <div class="faq-a">Yes. You can add multiple children to your parent account, each with their own step goals, app restrictions, schedules, and paired device. Each child's settings and balance are completely independent.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I delete my account or my child's data?</div>
+        <div class="faq-a">You can delete a child's profile directly from the app, and you can delete your entire parent account and all associated data in-app from your Account settings ("Delete Account") — removal from our servers completes within 30 days. Prefer email? Contact us at <a href="mailto:andrew.armour@activatefitnessapp.com">andrew.armour@activatefitnessapp.com</a> and we'll process the request for you. We comply with COPPA and honor all deletion requests promptly.</div>
+      </div>
+      <!-- ADDED 10/26/26: FAQs for the October 2026 update -->
+      <div class="faq-item">
+        <div class="faq-q">What is Quick Play, and what happens to the minutes I don't use?</div>
+        <div class="faq-a">Quick Play starts a set amount of time (5, 10, 15 minutes or more) from the widget or the app, and keeps the rest of your balance saved in your bank. When the session ends, the apps lock again and the saved minutes are ready for later that day. Like all screen time, saved minutes reset at midnight.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do streaks work?</div>
+        <div class="faq-a">A streak counts the days in a row your child reaches their step goal. Reaching a milestone triggers a celebration. Missing a day starts the streak over, so there's always a reason to get moving tomorrow.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do goal suggestions work?</div>
+        <div class="faq-a">In your child's Activity Goal settings, set an ideal daily screen time (or leave it off). At most once a month, if your child has been regularly using more screen time than that, you'll get a suggestion for a higher step goal. Tap Apply to use it, or Keep to stay on the current goal. Nothing changes unless you choose it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the Impact Report?</div>
+        <div class="faq-a">About a month after setup, and every month after that, the Impact Report compares your child's average daily steps (and Exercise ring closures with an Apple Watch) with the weeks before they started Activate Fitness, alongside goals reached and screen time earned and used. Health figures are calculated on your child's own device. You can share the report as an image if you like.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why does the app ask me to agree to an updated Privacy Policy?</div>
+        <div class="faq-a">We updated our Privacy Policy and Terms of Service and added a Consumer Health Data Privacy Policy, effective October 27, 2026. They explain more clearly which activity data the app uses and how long it's kept. Parents confirm their consent once for each paired child, and adults using Active Mode confirm once for themselves.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is Activate Fitness free?</div>
+        <div class="faq-a">Yes, Activate Fitness is currently completely free to download and use. If paid features are introduced in the future, you will receive at least 30 days advance notice and can choose whether to upgrade. No charges without your explicit consent.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if the Screen Time permission gets revoked?</div>
+        <div class="faq-a">If your child (or anyone else) revokes the Screen Time permission from within iOS Settings, the app can no longer enforce restrictions. You'll receive a push notification alerting you, so you can restore the permission. We recommend keeping your iOS Screen Time passcode enabled as an additional safeguard.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does the app work during bedtime or school hours?</div>
+        <div class="faq-a">During scheduled lockout windows (bedtime or school hours), apps are blocked regardless of your child's screen time balance. The lockout screen explains why apps are blocked and when they'll be accessible again. Lockouts are enforced by iOS at the system level.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I unpair a device?</div>
+        <div class="faq-a">You can unpair a device from the child's profile in your parent dashboard. After unpairing, the child's device returns to normal — all app restrictions are lifted and the app can be deleted. Parent verification (PIN) is required to unpair.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does Activate Fitness sell data or show ads?</div>
+        <div class="faq-a">Absolutely not. We do not sell any data, run ads, or use behavioral tracking of any kind — especially for children's data. Activate Fitness is funded entirely by the App Store and optional future premium features. Read our <a href="/privacy/">Privacy Policy</a> for full details.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I add the Home Screen widget?</div>
+        <div class="faq-a">Long press on your Home Screen until the apps start wiggling, tap "Edit" (or "+") in the top left corner, then "Add Widget", search for "Activate Fitness", and choose the Medium size. The widget shows the Screen Time balance and step progress, and its buttons start 5, 10 or 15 minutes or pause screen time without opening the app. The widget tutorial also appears automatically after pairing.</div>
+      </div>
+      <!-- ADDED 10/25/26: setup + Health access FAQs -->
+      <div class="faq-item">
+        <div class="faq-q">Why does setup ask my child to walk a few steps?</div>
+        <div class="faq-a">Apple never tells an app whether Health access was allowed, so setup checks that Activate Fitness can actually see steps before it continues. On a phone that already has steps, this passes instantly. On a brand-new phone, walking about 30 steps (then opening the Apple Health app once) is enough.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I tapped "Don't Allow" for Apple Health. How do I fix it?</div>
+        <div class="faq-a">iOS only asks once, so turn it on in the Apple Health app: tap Sharing, then Apps, then Activate Fitness, then Turn On All and Allow. Come back to Activate Fitness and setup continues on its own. Health access is required — without it, steps aren't counted and no screen time can be earned.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Should my child have their own Apple ID?</div>
+        <div class="faq-a">We recommend it. Apple's Family Sharing lets you create a child Apple ID in minutes, which keeps your child's Health data, purchases and Screen Time separate from yours. Activate Fitness also counts only the steps from your child's own phone either way.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I delete the app from my child's device?</div>
+        <div class="faq-a">When parental controls are active, iOS prevents the app from being deleted to protect your child's restrictions. To delete the app: open Activate Fitness on the child's device, tap the gear icon, select "Unpair This Device", and enter your parent PIN. Once unpaired, all restrictions are lifted and the app can be deleted normally from the Home Screen.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can my child delete the app to bypass restrictions?</div>
+        <div class="faq-a">No. While parental controls are active, Activate Fitness uses Apple's denyAppRemoval feature to prevent the app from being deleted. The "Delete App" option is grayed out on the child's device. Only a parent with the PIN can unpair the device and allow deletion. This ensures your child's restrictions remain in place.</div>
+      </div>
+      <!-- ADDED 7/16/26: Active Mode FAQ items -->
+      <div class="faq-item">
+        <div class="faq-q">Can adults use Activate Fitness for themselves?</div>
+        <div class="faq-a">Yes! Create a profile "For Myself" from your dashboard and switch into <strong style="color: var(--brand-gold);">Active Mode</strong> — your device tracks your own steps and enforces your own screen-time rules, with the same goals, app restrictions, and Apple Watch Ring Bonus that kids get. Because iOS treats your Screen Time permission as yours to control, Active Mode works as a commitment tool: powerful for building habits, and always yours to adjust.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need kids to use Activate Fitness?</div>
+        <div class="faq-a">Not at all. Solo adults are welcome — download the app, create an account, choose "For Myself," and you're earning your own screen time in minutes. If you add children later, the same account manages everything.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I manage my kids and use Active Mode at the same time?</div>
+        <div class="faq-a">Yes — one account does both. Toggle into Active Mode to earn your own time, and back to Admin Mode whenever you need the dashboard. Switching pauses your session rather than ending it, so your earned minutes wait for you. Your balance resets at midnight, same as everyone else's.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ PRIVACY & SAFETY -->
+<section id="privacy-safety">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Safety First</span>
+      <h2 class="section-title">Privacy &<br><span class="gradient-text">Safety</span></h2>
+      <p class="section-subtitle">Built from the ground up with children's privacy and COPPA compliance as core requirements. Adult self-use follows the same minimal-collection, no-ads rules.</p>
+    </div>
+    <div class="safety-grid animate-on-scroll">
+      <div class="safety-card">
+        <div class="safety-icon">🛡️</div>
+        <h3 class="safety-title">COPPA Compliant</h3>
+        <p class="safety-desc">We comply fully with the Children's Online Privacy Protection Act. A parent gives consent for each child from their own account before that child's device can be paired, and we email a confirmation. Parents control everything.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">❤️</div>
+        <h3 class="safety-title">HealthKit Stays Private</h3>
+        <p class="safety-desc">Raw Apple Health samples never leave your child's device. We sync only daily totals — steps, and with an Apple Watch, exercise minutes and whether the Exercise ring was closed. No workouts, heart rate, sleep or other health records are ever collected.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">🚫</div>
+        <h3 class="safety-title">Zero Ads. Zero Tracking.</h3>
+        <p class="safety-desc">We use no advertising networks, no behavioral tracking pixels, no cross-site tracking. Children's data is never sold, shared with third parties for marketing, or used for advertising purposes.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">🔐</div>
+        <h3 class="safety-title">Encrypted & Secure</h3>
+        <p class="safety-desc">All data is stored securely using Google Firebase with encryption at rest and in transit. Passwords are hashed and never stored in plain text. Account access requires parent email + PIN.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">🗑️</div>
+        <h3 class="safety-title">Right to Delete</h3>
+        <p class="safety-desc">Parents can delete any child profile — or the whole account — in the app at any time, and it's removed from our systems within 30 days. Old records also delete themselves on a schedule, and inactive accounts are removed after notice.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">🍎</div>
+        <h3 class="safety-title">Apple Framework Only</h3>
+        <p class="safety-desc">App restrictions use Apple's official Screen Time API — the same framework used by Apple's built-in parental controls. We don't use any third-party interception or MDM profiles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ LEGAL -->
+<section id="legal" style="background: var(--dark-2);">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Legal</span>
+      <h2 class="section-title">Privacy &<br><span class="gradient-text">Terms</span></h2>
+      <p class="section-subtitle">Transparent, plain-language policies. We explain what we do and why — no legalese.</p>
+    </div>
+    <div class="legal-cards animate-on-scroll">
+      <div class="legal-card">
+        <h3 class="legal-card-title">Privacy Policy</h3>
+        <!-- UPDATED 10/25/26: October 2026 policy -->
+        <p class="legal-card-date">Effective October 27, 2026</p>
+        <p class="legal-card-summary">We collect only what the app needs. Raw Apple Health data stays on the device — only daily totals sync. No advertising. No selling data. COPPA compliant, with a clear retention schedule.</p>
+        <div class="legal-highlights">
+          <div class="legal-highlight">Daily step totals (and Apple Watch exercise minutes and ring closures) — never health records</div>
+          <div class="legal-highlight">Children's data never sold or shared with advertisers</div>
+          <div class="legal-highlight">Old records delete themselves; inactive accounts removed after notice</div>
+          <div class="legal-highlight">COPPA & GDPR compliant</div>
+          <div class="legal-highlight">Adult self-use (Active Mode) covered — same no-sale, no-ads rules</div>
+          <div class="legal-highlight">Full deletion rights — anytime, no questions</div>
+          <div class="legal-highlight">App deletion prevented on child devices (parental control)</div>
+        </div>
+        <a href="/privacy/" class="btn-outline">Read Full Privacy Policy</a>
+      </div>
+      <div class="legal-card">
+        <h3 class="legal-card-title">Terms of Service</h3>
+        <!-- UPDATED 10/25/26: October 2026 terms -->
+        <p class="legal-card-date">Effective October 27, 2026</p>
+        <p class="legal-card-summary">Plain-language terms covering how the app works, parental responsibilities, limitations of the technology, and what you can expect from us.</p>
+        <div class="legal-highlights">
+          <div class="legal-highlight">App requires iOS 17+ and parental setup</div>
+          <div class="legal-highlight">Currently free — 30 days notice before any changes</div>
+          <div class="legal-highlight">Parents responsible for appropriate use</div>
+          <div class="legal-highlight">App deletion prevented on child devices (parental control)</div>
+          <div class="legal-highlight">Screen Time resets to zero at midnight daily</div>
+          <div class="legal-highlight">Adult Active Mode is a voluntary, revocable commitment tool</div>
+          <div class="legal-highlight">No warranty on 100% restriction accuracy (iOS limitation)</div>
+          <div class="legal-highlight">Governed by Indiana law</div>
+        </div>
+        <a href="/terms/" class="btn-outline">Read Full Terms of Service</a>
+      </div>
+      <!-- ADDED 10/25/26: separate Consumer Health Data Privacy Policy (Washington MHMDA requires its own homepage link) -->
+      <div class="legal-card" style="grid-column: 1 / -1;">
+        <h3 class="legal-card-title">Consumer Health Data Privacy Policy</h3>
+        <p class="legal-card-date">Effective October 27, 2026</p>
+        <p class="legal-card-summary">How we handle step and exercise data under Washington, Nevada and Connecticut consumer health data laws: what we collect, who receives it, and how to access, delete or withdraw consent.</p>
+        <a href="/health-privacy/" class="btn-outline">Read the Health Data Privacy Policy</a>
+      </div>
+      <div class="legal-card" style="grid-column: 1 / -1;">
+        <h3 class="legal-card-title">Patents</h3>
+        <p class="legal-card-date">U.S. Patent No. 11,660,504 B2</p>
+        <p class="legal-card-summary">The Activate Fitness Service is protected by patents owned by ATA IT Services, LLC. Fitness based control of communication device — inventor Andrew Armour, issued May 30, 2023.</p>
+        <div class="legal-highlights">
+          <div class="legal-highlight">Covers fitness-based screen time control</div>
+          <div class="legal-highlight">Virtual patent marking under 35 U.S.C. § 287(a)</div>
+          <div class="legal-highlight">Active through September 7, 2037</div>
+        </div>
+        <a href="/patents/" class="btn-outline">View Patent Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ SUPPORT -->
+<section id="support">
+  <div class="container">
+    <div class="animate-on-scroll">
+      <span class="section-label">Get Help</span>
+      <h2 class="section-title">Support &<br><span class="gradient-text">Contact</span></h2>
+      <p class="section-subtitle">Questions, issues, or feedback — we're here to help.</p>
+    </div>
+    <div class="support-cards animate-on-scroll">
+      <!-- ADDED 11/6/26: help center first, so most questions are answered without an email. -->
+      <div class="support-card">
+        <div class="support-card-icon">🧭</div>
+        <h3 class="support-card-title">Setup &amp; Fixes</h3>
+        <p class="support-card-desc">Step-by-step setup for your phone and your child&rsquo;s iPhone, plus quick fixes for the most common problems.</p>
+        <a href="/help/" class="support-link">Open the Help Center →</a>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">✉️</div>
+        <h3 class="support-card-title">Email Support</h3>
+        <p class="support-card-desc">Reach out directly for help with setup, technical issues, account questions, data deletion requests, or anything else.</p>
+        <a href="mailto:andrew.armour@activatefitnessapp.com" class="support-link">andrew.armour@activatefitnessapp.com</a>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">❓</div>
+        <h3 class="support-card-title">FAQ</h3>
+        <p class="support-card-desc">Find answers to the most common questions about setup, pairing, screen time, restrictions, data, and more.</p>
+        <a href="#faq" class="support-link">Browse All FAQs →</a>
+      </div>
+      <div class="support-card">
+        <div class="support-card-icon">🗑️</div>
+        <h3 class="support-card-title">Delete Your Data</h3>
+        <p class="support-card-desc">Delete a child profile — or your entire account — directly in the app from your Account settings. Prefer email? Send a request with "Account Deletion Request" in the subject line.</p>
+        <a href="mailto:andrew.armour@activatefitnessapp.com?subject=Account%20Deletion%20Request" class="support-link">Request Deletion →</a>
+      </div>
+    </div>
+    <div class="support-info-grid animate-on-scroll">
+      <div>
+        <h3 class="support-info-title">Response Time</h3>
+        <p class="support-info-body">We aim to respond to all support emails within <strong style="color:white;">48 hours</strong> on business days. Data deletion requests are processed within <strong style="color:white;">30 days</strong> per our Privacy Policy.</p>
+      </div>
+      <div>
+        <h3 class="support-info-title">Business Info</h3>
+        <p class="support-info-body">Activate Fitness is developed and operated by ATA IT Services, LLC. Protected by U.S. Patent No. 11,660,504. For legal correspondence, contact us at the email above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+<!-- ════════════════════════════════════════════════ DOWNLOAD CTA -->
+<section class="cta-section" id="download">
+  <div style="max-width:700px; margin:0 auto;">
+    <span class="section-label" style="display:inline-block; margin-bottom:24px;">Free Download</span>
+    <h2>Ready to<br><span class="gradient-text">Activate?</span></h2>
+    <p>Free on the App Store, with quick, guided setup. Start building healthy screen time habits today — for your family, or just for you.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://apps.apple.com/app/id6760926366" class="btn-primary" target="_blank" rel="noopener" style="font-size:16px; padding:18px 44px;">
+        🍎 Download on the App Store
+      </a>
+    </div>
+    <p style="margin-top:24px; font-size:13px; color:rgba(255,255,255,0.3);">Requires iPhone · iOS 17 or later · Free</p>
+  </div>
+</section>
+<!-- ════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+        <img src="data:image/png;base64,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" alt="Activate Fitness" style="width:40px;height:40px;border-radius:10px;display:block;">
+        <span class="nav-logo-text">Activate Fitness</span>
+      </div>
+      <p>Turn physical activity into screen time. A healthier relationship with technology — for the whole family.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Product</div>
+      <ul>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#wearables">Wearable Support</a></li>
+        <li><a href="#experience">Who It's For</a></li>
+        <li><a href="https://apps.apple.com/app/id6760926366" target="_blank" rel="noopener">Download</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Help</div>
+      <ul>
+        <li><a href="/help/setup/">Setup Guide</a></li>
+        <li><a href="/help/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#support">Contact Support</a></li>
+        <li><a href="/press/">Press Kit</a></li> <!-- ADDED 12/18/26 -->
+        <li><a href="mailto:andrew.armour@activatefitnessapp.com?subject=Account%20Deletion%20Request">Delete My Data</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Legal</div>
+      <ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/health-privacy/">Consumer Health Data Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="#privacy-safety">COPPA Compliance</a></li>
+        <li><a href="/patents/">Patents</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ATA IT Services, LLC dba Activate Fitness · All rights reserved.</p>
+    <p>Made with ❤️ for families</p>
+  </div>
+</footer>
+<!-- UPDATED 10/25/26: the Privacy Policy, Consumer Health Data Privacy Policy and Terms of Service now live at /privacy/, /health-privacy/ and /terms/. -->
+<div class="legal-page" id="patents-page">
+  <div class="legal-page-header">
+    <button class="legal-page-back" onclick="closeLegal()">← Back</button>
+    <span class="legal-page-title">Patents</span>
+  </div>
+  <div class="legal-page-content">
+    <h1>Patents</h1>
+    <p class="last-updated">Virtual Patent Marking · 35 U.S.C. § 287(a)</p>
+    <p>The Activate Fitness Service is protected by patents owned by <strong>ATA IT Services, LLC</strong>. This page is the authoritative list and serves as constructive notice under 35 U.S.C. § 287(a).</p>
+    <div class="legal-highlight-box" style="border-color: rgba(255,191,0,0.3); background: rgba(255,191,0,0.04);">
+      <p style="margin-bottom:12px;"><strong style="color: var(--brand-gold); font-size: 18px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.5px;">U.S. Patent No. 11,660,504 B2</strong></p>
+      <p style="color: var(--brand-gold); margin-bottom: 16px;"><strong>Fitness based control of communication device</strong></p>
+      <ul>
+        <li><strong>Inventor:</strong> Andrew Armour</li>
+        <li><strong>Assignee:</strong> ATA IT Services, LLC</li>
+        <li><strong>Filed:</strong> December 2, 2021 (App. No. 17/540,838)</li>
+        <li><strong>Issued:</strong> May 30, 2023</li>
+        <li><strong>Priority Date:</strong> September 7, 2016</li>
+        <li><strong>Anticipated Expiration:</strong> September 7, 2037</li>
+        <li><strong>Status:</strong> Active</li>
+      </ul>
+    </div>
+    <h2>What This Patent Covers</h2>
+    <p>Systems and methods for limiting screen time available on a child device based on physical activity. A parent device specifies activity thresholds and associates them with amounts of screen time; activity data from a wearable sensor (or device-integral sensor) is converted to a screen-time value; available screen time is decremented as it is used; and access to designated functions or apps on the child device is disabled when the available screen-time value reaches zero.</p>
+    <h2>Links</h2>
+    <ul>
+      <li><a href="https://patents.google.com/patent/US11660504B2/en" target="_blank" style="color: var(--brand-gold);">View on Google Patents ↗</a></li>
+      <li><a href="https://patentcenter.uspto.gov/applications/17540838" target="_blank" style="color: var(--brand-gold);">USPTO Patent Center ↗</a></li>
+      <li><a href="https://patentimages.storage.googleapis.com/2a/61/e8/a8db31001a1bbc/US11660504.pdf" target="_blank" style="color: var(--brand-gold);">Download Patent PDF ↗</a></li>
+    </ul>
+    <h2>About This Notice</h2>
+    <p>This page is provided under 35 U.S.C. § 287(a). Other patents may be pending. The absence of a patent from this list does not waive any rights of ATA IT Services, LLC.</p>
+    <h2>Licensing</h2>
+    <p>End users receive a perpetual, royalty-free license solely for personal, non-commercial use as authorized by the Terms of Service. No other license is granted.</p>
+    <p>For licensing inquiries, contact <a href="mailto:andrew.armour@activatefitnessapp.com" style="color: var(--brand-gold);">andrew.armour@activatefitnessapp.com</a> with subject "Patent Licensing Inquiry."</p>
+  </div>
+</div>
+<script>
+  // ── Phone menu (ADDED 11/8/26)
+  function toggleMobileMenu(force) {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.querySelector('.nav-menu-btn');
+    const open = typeof force === 'boolean' ? force : menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => toggleMobileMenu(false)));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#mobileMenu') && !e.target.closest('.nav-menu-btn')) toggleMobileMenu(false);
+  });
+  // ── Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  // UPDATED 11/8/26: threshold was 0.1 (10% of the block on screen). On a
+  // phone the FAQ grid is one ~8,000px column, so 10% never fit on screen and
+  // the whole section stayed invisible. Any part on screen now reveals it.
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  // ── Legal page overlay
+  function openLegal(type) {
+    event.preventDefault();
+    // UPDATED 10/25/26: documents have their own pages now.
+    var pages = { privacy: '/privacy/', terms: '/terms/', health: '/health-privacy/', patents: '/patents/' };
+    if (pages[type]) { window.location.href = pages[type]; return; }
+    document.getElementById(type + '-page').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLegal() {
+    document.querySelectorAll('.legal-page').forEach(p => p.classList.remove('active'));
+    document.body.style.overflow = '';
+  }
+  // Escape key closes
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLegal();
+  });
+  // ── Smooth nav active states
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(a => {
+          a.style.color = a.getAttribute('href') === '#' + id
+            ? 'white'
+            : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sectionObserver.observe(s));
+  // ── Hero demo (Option D, ADDED 12/18/26)
+  // t runs 0-100 through five stages: locked, earn, play, use, relock.
+  // Example rate only: 1,000 steps = 10 minutes; 3,000 steps = a 30:00 bank.
+  (function () {
+    const root = document.getElementById('afd');
+    if (!root) return;
+    const $ = id => document.getElementById(id);
+    const range = $('afdRange'), playBtn = $('afdPlay');
+    const shots = root.querySelectorAll('.afd-shot');
+    const chips = root.querySelectorAll('.afd-chip');
+    const tileLabels = root.querySelectorAll('.afd-tile span');
+    const pSteps = $('afdPhoneSteps');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const COPY = [
+      ['Apps start locked', 'The apps you choose — social, video, games — stay locked. Calls, texts and maps always work.'],
+      ['Move to earn', 'Walk with your iPhone or any wearable. Every 1,000 steps adds 10 minutes to your bank.'],
+      ['Tap play', 'Your apps unlock the moment you start your earned time.'],
+      ['Time counts down', 'A live countdown runs on your phone and widget. Pause anytime and save the rest.'],
+      ['Time\u2019s up — locked again', 'When the clock hits zero, the apps lock until you move again.']
+    ];
+    const MARKS = [8, 35, 50, 70, 93];
+    const TOTAL = 30 * 60;
+    const clamp = x => Math.max(0, Math.min(1, x));
+    const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    let t = 0, lastStage = -1, playing = false, userTook = false, raf = 0, last = 0, hold = 0, visible = true;
+
+    function render() {
+      const earn = clamp((t - 20) / 25);
+      const steps = Math.round(earn * 3000 / 50) * 50;
+      const earned = Math.floor(steps / 1000) * 10;
+      const stage = t >= 85 ? 4 : t >= 55 ? 3 : t >= 45 ? 2 : t >= 20 ? 1 : 0;
+      let secs = earned * 60;
+      if (stage >= 3) secs = Math.round(TOTAL * (1 - clamp((t - 55) / 30)));
+      if (stage === 4) secs = 0;
+      const clock = fmt(secs), stepTxt = steps.toLocaleString('en-US');
+      $('afdClock').textContent = clock;
+      $('afdPhoneClock').textContent = clock;
+      $('afdBar').style.width = (secs / TOTAL * 100) + '%';
+      $('afdWatchSteps').textContent = stepTxt;
+      pSteps.textContent = stepTxt;
+      $('afdStepsMini').textContent = stepTxt + ' steps';
+      $('afdRing').setAttribute('stroke-dashoffset', (364.4 * (1 - steps / 3000)).toFixed(1));
+      range.value = t;
+      if (stage !== lastStage) {
+        lastStage = stage;
+        const open = stage === 2 || stage === 3;
+        root.className = 'afd s' + stage + (open ? ' open' : '') + (playing ? ' playing' : '');
+        const showImg = stage === 0 ? 0 : stage === 1 ? 1 : stage === 4 ? 4 : 2;
+        shots.forEach(s => s.classList.toggle('on', +s.dataset.s === showImg));
+        pSteps.classList.toggle('earn', stage === 1);
+        pSteps.classList.toggle('play', stage !== 1);
+        $('afdClockLabel').textContent = stage >= 3 ? 'Time left' : 'In your bank';
+        $('afdTitle').textContent = COPY[stage][0];
+        $('afdDesc').textContent = COPY[stage][1];
+        tileLabels.forEach(l => { l.textContent = open ? 'Unlocked' : 'Locked'; });
+        chips.forEach((c, i) => c.classList.toggle('on', i === stage));
+        range.setAttribute('aria-valuetext', (stage + 1) + ' of 5: ' + COPY[stage][0]);
+      }
+    }
+    function setPlaying(p) {
+      playing = p;
+      root.classList.toggle('playing', p);
+      playBtn.setAttribute('aria-label', p ? 'Pause the demo' : 'Play the demo');
+      cancelAnimationFrame(raf); clearTimeout(hold);
+      if (p) { last = 0; raf = requestAnimationFrame(tick); }
+    }
+    function tick(now) {
+      if (!playing) return;
+      if (!visible) { last = 0; raf = requestAnimationFrame(tick); return; }
+      if (reduce.matches) {
+        // Reduced motion: hop stage to stage instead of animating.
+        const next = MARKS.find(m => m > t + 0.1);
+        if (next === undefined) { if (userTook) { setPlaying(false); return; } t = MARKS[0]; }
+        else t = next;
+        render();
+        hold = setTimeout(() => { raf = requestAnimationFrame(tick); }, 1800);
+        return;
+      }
+      if (last) t += (now - last) / 140; // about 14 seconds for a full day
+      last = now;
+      if (t >= 100) {
+        t = 100; render();
+        if (userTook) { setPlaying(false); return; }
+        hold = setTimeout(() => { t = 0; last = 0; render(); raf = requestAnimationFrame(tick); }, 2200);
+        return;
+      }
+      render();
+      raf = requestAnimationFrame(tick);
+    }
+    function take() { userTook = true; setPlaying(false); }
+    range.addEventListener('input', () => { take(); t = +range.value; render(); });
+    chips.forEach(c => c.addEventListener('click', () => { take(); t = +c.dataset.t; render(); }));
+    playBtn.addEventListener('click', () => {
+      if (playing) { take(); return; }
+      userTook = true;
+      if (t >= 99.9) t = 0;
+      setPlaying(true);
+    });
+    // Pause the loop when the hero is off screen or the tab is hidden.
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(root);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+    render();
+    // Plays on its own (looping) until the visitor touches it — not under Reduce Motion.
+    if (!reduce.matches) setTimeout(() => { if (!userTook) setPlaying(true); }, 1400);
+  })();
+</script>
+</body>
+</html>
